@@ -62,10 +62,8 @@
 
   /* Header */
   header.doc{text-align:center;padding:30px 0 20px;border-bottom:1px solid var(--line);margin-bottom:6px;}
-  .wordmark{
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    font-weight:800;font-size:30px;color:var(--accent);letter-spacing:-.6px;line-height:1;
-  }
+  /* "Archyy." as the app sets it (SF Pro Heavy outlines, raspberry), the size of the 30px heading it replaces */
+  .wordmark{display:block;height:27px;width:auto;margin:0 auto;}
   .doc-title{
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     font-weight:600;font-size:21px;margin:14px 0 6px;color:var(--ink);letter-spacing:-.2px;
@@ -136,7 +134,7 @@
   @media (max-width:560px){
     body{font-size:17px;padding:0 16px;}
     nav.toc ol{columns:1;}
-    .wordmark{font-size:27px;}
+    .wordmark{height:24px;}
     .doc-title{font-size:19px;}
     th{width:40%;}
     table{font-size:15px;}
@@ -156,7 +154,7 @@
 
   <!-- HEADER -->
   <header class="doc">
-    <div class="wordmark">Archyy</div>
+    <img class="wordmark" src="/assets/wordmark.svg" alt="Archyy" width="99" height="27">
     <h1 class="doc-title">Privacy Policy</h1>
     <p class="updated">Last updated: 18 October 2026</p>
     <p class="crosslink">See also our <a href="terms.html">Terms of Service</a></p>

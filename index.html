@@ -35,9 +35,8 @@
     text-align:center; -webkit-font-smoothing:antialiased;
   }
   main{width:100%; max-width:560px}
-  .wordmark{height:56px; width:auto; margin:0 auto 6px}
-  .mascot{width:230px; max-width:62vw; height:auto; margin:6px auto 4px; display:block;
-    filter:drop-shadow(0 20px 26px rgba(120,40,70,.18))}
+  /* "Archyy." exactly as the app sets it on its sign-in screen (56pt): SF Pro Heavy outlines, raspberry (dark: lighter raspberry) */
+  .wordmark{display:block; height:50px; width:auto; margin:0 auto 6px}
   h1{font-size:clamp(26px,6vw,36px); line-height:1.15; letter-spacing:-.4px; margin:14px auto 10px; max-width:16ch; text-wrap:balance}
   p.lede{font-size:clamp(15px,3.6vw,18px); line-height:1.55; color:var(--soft); margin:0 auto; max-width:40ch}
   .soon{margin-top:28px; font-size:14px; font-weight:700; color:var(--brand); letter-spacing:.02em}
@@ -51,8 +50,10 @@
 </head>
 <body>
   <main>
-    <img class="wordmark" src="/assets/wordmark.png" alt="Archyy">
-    <img class="mascot" src="/assets/mascot.png" alt="Archyy mascot waving">
+    <picture>
+      <source srcset="/assets/wordmark-dark.svg" media="(prefers-color-scheme: dark)">
+      <img class="wordmark" src="/assets/wordmark.svg" alt="Archyy" width="183" height="50">
+    </picture>
     <h1>Kids' activities, together.</h1>
     <p class="lede">Discover and book activities, private lessons and entertainment for your children — organised with your whole family, in one place.</p>
     <p class="soon">Coming soon to iPhone</p>
