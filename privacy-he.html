@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ארצ׳י (Archyy) — מדיניות פרטיות</title>
+<meta name="description" content="איך ארצ׳י (Archyy), אפליקציית הקונסיירז׳ המשפחתי להורים בישראל, אוסף, משתמש, משתף ומגן על המידע של המשפחה שלכם — במילים פשוטות.">
+<link rel="alternate" hreflang="en" href="https://archyy.com/privacy.html">
+<style>
+  :root{
+    --accent:#DD3B6B; --accent-dark:#C42A58; --ink:#1a1a1a; --muted:#5c5c62; --line:#e7e7ea;
+    --box-bg:#fbfafa; --note-bg:#f6f4f2; --note-line:#e4ded7; --note-ink:#4a4742;
+    --child-bg:#fdf2f6; --child-line:#f3c6d6; --maxw:760px;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --serif:Georgia,"Iowan Old Style","Palatino Linotype","Times New Roman",serif;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{margin:0;background:#fff;color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.75;padding:0 20px;}
+  html[lang=he] body{font-family:var(--sans);font-size:17.5px;line-height:1.8;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:26px 0 80px;}
+  a{color:var(--accent-dark);} a:hover{color:var(--accent);}
+
+  header.doc{text-align:center;padding:30px 0 20px;border-bottom:1px solid var(--line);margin-bottom:6px;}
+  /* "Archyy." as the app sets it (SF Pro Heavy outlines, raspberry). Absolute, so the in-app copy of this page finds it too. */
+  .wordmark{display:block;height:27px;width:auto;margin:0 auto;}
+  .doc-title{font-family:var(--sans);font-weight:600;font-size:21px;margin:14px 0 6px;color:var(--ink);letter-spacing:-.2px;}
+  .updated{color:var(--muted);font-size:13.5px;font-family:var(--sans);margin:0;}
+  .crosslink{font-family:var(--sans);font-size:14px;margin-top:12px;}
+  .lead{font-size:18px;color:#2a2a2e;margin:22px 0;}
+
+  .box{font-family:var(--sans);background:var(--note-bg);border:1px solid var(--note-line);border-inline-start:4px solid var(--accent);
+    border-radius:10px;padding:14px 18px;margin:18px 0;font-size:15.5px;line-height:1.6;color:var(--note-ink);}
+  .box .box-title{display:block;font-weight:700;color:#3a3732;margin-bottom:4px;font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;}
+  html[lang=he] .box .box-title{letter-spacing:0;font-size:14px;}
+  .box ul{margin:6px 0 2px;}
+  .box li{margin:6px 0;}
+
+  nav.toc{font-family:var(--sans);background:var(--box-bg);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0 10px;font-size:14.5px;}
+  nav.toc h2{font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;}
+  html[lang=he] nav.toc h2{letter-spacing:0;font-size:14px;}
+  nav.toc ol{margin:0;padding:0;list-style:none;columns:2;column-gap:28px;}
+  nav.toc li{margin:0 0 7px;line-height:1.4;break-inside:avoid;}
+  nav.toc a{text-decoration:none;color:var(--accent-dark);}
+  nav.toc a:hover{text-decoration:underline;}
+  nav.toc .n{color:var(--muted);font-variant-numeric:tabular-nums;}
+
+  section{margin:30px 0;}
+  h2.sec{font-family:var(--sans);font-size:19px;font-weight:700;color:var(--ink);letter-spacing:-.2px;margin:36px 0 10px;padding-top:8px;scroll-margin-top:16px;}
+  h2.sec .num{color:var(--accent);margin-inline-end:10px;font-variant-numeric:tabular-nums;}
+  h3.sub{font-family:var(--sans);font-size:15.5px;font-weight:700;margin:20px 0 6px;color:#2a2a2e;}
+  p{margin:12px 0;}
+  ul{margin:12px 0;padding-inline-start:22px;padding-inline-end:0;}
+  li{margin:7px 0;}
+  strong{color:#111;}
+
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:16px;font-family:var(--sans);}
+  caption{caption-side:top;text-align:start;font-weight:700;font-size:15.5px;margin-bottom:8px;color:#2a2a2e;}
+  th,td{text-align:start;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line);line-height:1.55;}
+  th{width:34%;font-weight:700;color:#2a2a2e;background:var(--box-bg);}
+  td{color:#333;}
+  .where{display:block;margin-top:4px;font-size:14px;color:var(--muted);}
+  .where b{color:#3a3732;font-weight:600;}
+
+  .child-box{background:var(--child-bg);border:1px solid var(--child-line);border-inline-start:4px solid var(--accent);border-radius:12px;padding:6px 22px 14px;margin:14px 0 6px;}
+  .child-box .pill{display:inline-block;font-family:var(--sans);font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#fff;background:var(--accent);padding:3px 9px;border-radius:999px;margin-top:16px;}
+  html[lang=he] .child-box .pill{letter-spacing:0;font-size:13px;}
+
+  .footer{margin-top:52px;padding-top:22px;border-top:1px solid var(--line);font-family:var(--sans);font-size:14px;color:var(--muted);}
+
+  @media (max-width:560px){
+    body{font-size:17px;padding:0 16px;}
+    nav.toc ol{columns:1;}
+    .wordmark{height:24px;}
+    .doc-title{font-size:19px;}
+    th{width:40%;}
+    table{font-size:15px;}
+    .child-box{padding:6px 16px 12px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="doc">
+    <img class="wordmark" src="https://archyy.com/assets/wordmark.svg" alt="Archyy" width="99" height="27">
+    <h1 class="doc-title">מדיניות פרטיות</h1>
+    <p class="updated">עודכן לאחרונה: 15 בדצמבר 2026</p>
+    <p class="crosslink">ראו גם את <a href="terms-he.html">תנאי השימוש</a> &nbsp;·&nbsp; <a href="privacy.html" lang="en" hreflang="en">English</a></p>
+  </header>
+
+  <p class="lead">ארצ׳י (Archyy) היא אפליקציה להורים בישראל. ארצ׳י, העוזר של האפליקציה, מוצא לילדים שלכם חוגים, שיעורים פרטיים ובילויים, עונה על השאלות שלכם, מזמין בשבילכם באתרים של הספקים עצמם ומרכז את התוכניות של המשפחה במקום אחד. כדי לעשות את כל זה הוא צריך להכיר את המשפחה שלכם. המדיניות הזו מסבירה במילים פשוטות איזה מידע אנחנו אוספים, לאן הוא עובר, כמה זמן אנחנו שומרים אותו ומה אתם יכולים לעשות לגביו.</p>
+
+  <div class="box" role="note">
+    <span class="box-title">בקצרה</span>
+    <ul>
+      <li>ארצ׳י מיועד להורים בני 18 ומעלה. לילדים אין חשבון; אתם מוסיפים את הפרטים שלהם.</li>
+      <li>השיחות עם ארצ׳י פועלות על <strong>Claude, בינה מלאכותית של חברת Anthropic</strong>. מה שאתם מספרים לארצ׳י, ופרטי המשפחה שהוא צריך כדי לעזור לכם, נשלחים ל־Anthropic כדי לנסח את התשובות שלו. Anthropic לא משתמשת בהם כדי לאמן את הבינה המלאכותית שלה.</li>
+      <li>מספרי תעודות הזהות, הצהרות הבריאות של הילדים וכרטיס האשראי שלכם נשמרים <strong>בכספת המשפחה שבטלפון שלכם</strong>. הם מוזנים רק לטופס שביקשתם מארצ׳י למלא, והבינה המלאכותית לא רואה אותם.</li>
+      <li>אנחנו לא מוכרים את המידע שלכם, לא מציגים פרסומות ולא עוקבים אחריכם באפליקציות ובאתרים אחרים.</li>
+      <li>אפשר למחוק את החשבון באפליקציה בכל עת: <strong>הגדרות ← חשבון ← מחיקת החשבון</strong>.</li>
+    </ul>
+  </div>
+
+  <nav class="toc" aria-label="תוכן העניינים">
+    <h2>תוכן העניינים</h2>
+    <ol>
+      <li><span class="n">1.</span> <a href="#who-we-are">מי אנחנו</a></li>
+      <li><span class="n">2.</span> <a href="#scope">על מי חלה המדיניות</a></li>
+      <li><span class="n">3.</span> <a href="#what-we-collect">איזה מידע אנחנו אוספים, והיכן הוא נשמר</a></li>
+      <li><span class="n">4.</span> <a href="#how-we-use">איך אנחנו משתמשים במידע</a></li>
+      <li><span class="n">5.</span> <a href="#ai">הבינה המלאכותית של ארצ׳י: Claude של Anthropic</a></li>
+      <li><span class="n">6.</span> <a href="#sharing">מי עוד מקבל את המידע</a></li>
+      <li><span class="n">7.</span> <a href="#google">מידע ממשתמשי Google</a></li>
+      <li><span class="n">8.</span> <a href="#childrens-data">ילדים</a></li>
+      <li><span class="n">9.</span> <a href="#retention">כמה זמן אנחנו שומרים מידע · מחיקת החשבון</a></li>
+      <li><span class="n">10.</span> <a href="#security">אבטחה</a></li>
+      <li><span class="n">11.</span> <a href="#your-rights">הזכויות שלכם</a></li>
+      <li><span class="n">12.</span> <a href="#transfers">מידע שעובר לחו״ל</a></li>
+      <li><span class="n">13.</span> <a href="#cookies">עוגיות ומעקב</a></li>
+      <li><span class="n">14.</span> <a href="#policy-changes">שינויים במדיניות</a></li>
+      <li><span class="n">15.</span> <a href="#contact">יצירת קשר</a></li>
+    </ol>
+  </nav>
+
+  <section id="who-we-are">
+    <h2 class="sec"><span class="num">1.</span>מי אנחנו</h2>
+    <p>ארצ׳י (Archyy, &bdquo;<strong>אנחנו</strong>&rdquo;) הוא שירות ישראלי. אנחנו מחליטים איך המידע בארצ׳י משמש, ואנחנו האחראים לו — בלשון חוק הגנת הפרטיות, התשמ״א-1981, אנחנו בעלי מאגר המידע.</p>
+    <p>לכל שאלה, בקשה או תלונה על המידע שלכם, כתבו לנו: <a href="mailto:hello@archyy.com"><bdi>hello@archyy.com</bdi></a>.</p>
+  </section>
+
+  <section id="scope">
+    <h2 class="sec"><span class="num">2.</span>על מי חלה המדיניות</h2>
+    <ul>
+      <li><strong>אתם</strong> — ההורה או האפוטרופוס שמתחבר לאפליקציה. החשבונות מיועדים למבוגרים בני 18 ומעלה.</li>
+      <li><strong>הילדים שלכם</strong> — שאת הפרטים שלהם אתם מוסיפים. ילדים לא מתחברים לארצ׳י ולא משתמשים בו בעצמם (ראו <a href="#childrens-data">סעיף 8</a>).</li>
+      <li><strong>מבוגרים אחרים שאתם מוסיפים</strong> — בן או בת הזוג, שיכולים להצטרף למשפחה שלכם בארצ׳י כהורה שני, ואיש קשר לשעת חירום.</li>
+      <li><strong>ספקים, מאמנים ומורים</strong> — הקטלוג של ארצ׳י מציג את מה שהם עצמם מפרסמים (שם, מה הם מציעים, איפה, מחירים ופרטי קשר פומביים). אם זה אתם ותרצו לתקן או להסיר משהו, כתבו לנו.</li>
+    </ul>
+    <p>אינכם חייבים על פי חוק למסור לנו אף אחד מהפרטים האלה. הבחירה שלכם — אבל בלי חלק מהפרטים ארצ׳י לא יוכל לעשות בשבילכם דברים מסוימים (למשל, לרשום את הילד לחוג עירוני שדורש מספר תעודת זהות).</p>
+  </section>
+
+  <section id="what-we-collect">
+    <h2 class="sec"><span class="num">3.</span>איזה מידע אנחנו אוספים, והיכן הוא נשמר</h2>
+    <p>חלק מהפרטים נשארים רק בטלפון שלכם. אחרים נשמרים בחשבון שלכם בארצ׳י, בשרתים שלנו, כדי שארצ׳י יוכל להשתמש בהם בשבילכם. בכל שורה כתוב היכן.</p>
+
+    <table>
+      <caption>(א) אתם, ההורה</caption>
+      <tbody>
+        <tr><th>כתובת דוא״ל</th><td>מההתחברות עם Apple, עם Google או מהקוד שנשלח לדוא״ל שלכם. היא מזהה את החשבון שלכם, וטופסי הזמנה מבקשים אותה.<span class="where"><b>נשמר:</b> בשרתים שלנו.</span></td></tr>
+        <tr><th>שם פרטי ושם משפחה, כמו בתעודת הזהות</th><td>טופסי רישום מבקשים אותם. ארצ׳י פונה אליכם בשמכם הפרטי. אנחנו אף פעם לא משתמשים בשם שחשבון Apple או Google שלכם מוסר לנו.<span class="where"><b>נשמר:</b> השם הפרטי בשרתים שלנו; שם המשפחה רק בטלפון שלכם.</span></td></tr>
+        <tr><th>מספר טלפון נייד</th><td>כל רישום מבקש טלפון נייד של הורה.<span class="where"><b>נשמר:</b> בשרתים שלנו.</span></td></tr>
+        <tr><th>מספר תעודת זהות</th><td>רישום לחוגים עירוניים מחייב אותו.<span class="where"><b>נשמר:</b> בכספת המשפחה בטלפון שלכם (מחזיק המפתחות של Apple).</span></td></tr>
+        <tr><th>תאריך לידה, מגדר, קופת חולים</th><td>חלק מטופסי הרישום מבקשים אותם.<span class="where"><b>נשמר:</b> רק בטלפון שלכם.</span></td></tr>
+        <tr><th>כתובת המגורים</th><td>רחוב ומספר, שכונה, יישוב והנקודה שלו על המפה — כדי למצוא פעילויות קרוב אליכם, וכי טופסי רישום מבקשים כתובת.<span class="where"><b>נשמר:</b> בשרתים שלנו.</span></td></tr>
+        <tr><th>המיקום של הטלפון</th><td>רק אם תאשרו: כדי לאתר את כתובת הבית בזמן ההרשמה, וכדי להראות כמה רחוקות מכם הפעילויות. כדי למצוא את הכתובת, המיקום נבדק מול Google או Apple (<a href="#sharing">סעיף 6</a>); מה שאנחנו שומרים הוא הכתובת שאישרתם.</td></tr>
+      </tbody>
+    </table>
+
+    <table>
+      <caption>(ב) הילדים שלכם — הפרטים שאתם מוסיפים</caption>
+      <tbody>
+        <tr><th>שם פרטי ושם משפחה, כמו בתעודת הזהות</th><td>כדי למצוא, להזמין ולרשום; גם האיות בעברית.<span class="where"><b>נשמר:</b> בשרתים שלנו.</span></td></tr>
+        <tr><th>מגדר, כיתה, בית ספר, תחומי עניין</th><td>כדי למצוא פעילויות שמתאימות לכל ילד.<span class="where"><b>נשמר:</b> בשרתים שלנו.</span></td></tr>
+        <tr><th>תאריך לידה, קופת חולים</th><td>מגבלות גיל, טופסי רישום ותזכורות ליום הולדת.<span class="where"><b>נשמר:</b> בשרתים שלנו.</span></td></tr>
+        <tr><th>מספר תעודת זהות, מספר חבר בקופת החולים, הצהרת בריאות</th><td>טופסי רישום מבקשים אותם. הצהרת הבריאות אומרת אם לילד יש מגבלה רפואית, מהי, והאם אתם מאשרים להשתמש בה ברישומים.<span class="where"><b>נשמר:</b> רק בטלפון שלכם — מספר תעודת הזהות והצהרת הבריאות בכספת המשפחה (מחזיק המפתחות של Apple).</span></td></tr>
+      </tbody>
+    </table>
+
+    <table>
+      <caption>(ג) בן או בת הזוג, ואיש קשר לשעת חירום</caption>
+      <tbody>
+        <tr><th>שם, טלפון, קרבה</th><td>טופסי רישום מבקשים הורה שני או איש קשר לשעת חירום; בן או בת הזוג יכולים גם להצטרף למשפחה שלכם בארצ׳י.<span class="where"><b>נשמר:</b> בשרתים שלנו.</span></td></tr>
+      </tbody>
+    </table>
+
+    <table>
+      <caption>(ד) התוכניות, ההזמנות והשיחות שלכם</caption>
+      <tbody>
+        <tr><th>חוגים, הזמנות, כרטיסים ותוכניות</th><td>החוגים שהילדים כבר משתתפים בהם, ההזמנות שארצ׳י מבצע או מוצא, כרטיסים וקבלות, הערות ותזכורות ביומן — לוח הזמנים של המשפחה.<span class="where"><b>נשמר:</b> בשרתים שלנו.</span></td></tr>
+        <tr><th>היומן בטלפון שלכם</th><td>אם תאשרו גישה ליומן, ארצ׳י יציג את האירועים שלכם לצד התוכניות של המשפחה וישמור את ההזמנות שלכם ביומן משלו בטלפון, בשם &bdquo;Archyy&rdquo;. האירועים שלכם נקראים בטלפון <strong>ולא</strong> נשלחים לשרתים שלנו.</td></tr>
+        <tr><th>שיחות עם ארצ׳י</th><td>מה שאתם כותבים או אומרים לארצ׳י — באפליקציה, בקול או בוואטסאפ — ותמונות שאתם שולחים לו.<span class="where"><b>נשמר:</b> בשרתים שלנו, כהיסטוריית השיחות שלכם.</span></td></tr>
+        <tr><th>הודעות קוליות</th><td>הודעות שאתם מקליטים להורה השני ביומן המשפחתי, והודעות קוליות שאתם שולחים לארצ׳י בוואטסאפ (שמומרות לטקסט).<span class="where"><b>נשמר:</b> בשרתים שלנו.</span></td></tr>
+        <tr><th>הודעות עם מאמנים ומורים</th><td>הפניות שארצ׳י שולח בשבילכם, והתשובות שלהם.<span class="where"><b>נשמר:</b> בשרתים שלנו.</span></td></tr>
+      </tbody>
+    </table>
+
+    <table>
+      <caption>(ה) חשבונות שאתם מחברים</caption>
+      <tbody>
+        <tr><th>Gmail</th><td>אם תחברו אותו, ארצ׳י קורא אישורי הזמנה, כרטיסים וקבלות מספקים, ושולח מהכתובת שלכם את המיילים שתבקשו (ראו <a href="#google">סעיף 7</a>).<span class="where"><b>נשמר:</b> מפתח הגישה, מוצפן, בשרתים שלנו; ההזמנות והכרטיסים שנמצאו במייל, כחלק מההזמנות שלכם.</span></td></tr>
+        <tr><th>וואטסאפ</th><td>אם תקשרו את המספר שלכם, תוכלו לדבר עם ארצ׳י בוואטסאפ ולקבל שם תזכורות.<span class="where"><b>נשמר:</b> המספר שלכם והקישור שלו למשפחה, בשרתים שלנו.</span></td></tr>
+        <tr><th>חשבונות באתרי הזמנות</th><td>אם תחברו חשבון שיש לכם באתר ההזמנות של ספק, כדי שארצ׳י יוכל להתחבר אליו בשבילכם: מספר תעודת הזהות והטלפון שהחשבון משתמש בהם.<span class="where"><b>נשמר:</b> מוצפן, בשרתים שלנו.</span></td></tr>
+        <tr><th>קודים חד־פעמיים</th><td>קוד שספק שולח במהלך הזמנה — בדוא״ל, או בהודעת SMS למספר של ארצ׳י עצמו — ומשמש רק להשלמת אותו שלב.<span class="where"><b>נשמר:</b> מוצפן, עד 10 דקות.</span></td></tr>
+      </tbody>
+    </table>
+
+    <table>
+      <caption>(ו) כרטיס האשראי שלכם</caption>
+      <tbody>
+        <tr><th>פרטי הכרטיס</th><td>כדי שארצ׳י יוכל למלא בשבילכם את דף התשלום של הספק, אחרי שתאשרו ב־Face ID.<span class="where"><b>נשמר:</b> בכספת המשפחה, רק באייפון הזה. אף פעם לא בשרתים שלנו, ואף פעם לא מוצג לבינה המלאכותית.</span></td></tr>
+      </tbody>
+    </table>
+
+    <table>
+      <caption>(ז) מידע טכני</caption>
+      <tbody>
+        <tr><th>התחברות, מכשיר ויומנים</th><td>רישומי התחברות; כתובת ההתראות של הטלפון שלכם; גרסת האפליקציה; יומני שגיאות ותיעוד של כל ניסיון הזמנה, צעד אחר צעד, שממנו מוסרים סיסמאות, קודים ופרטי כרטיס לפני שהוא נשמר; וספירות פשוטות של השימוש באפליקציה.<span class="where"><b>נשמר:</b> בשרתים שלנו.</span></td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub">מה אנחנו לא עושים</h3>
+    <p>בארצ׳י אין פרסומות, ואין באפליקציה כלי פרסום או ניתוח נתונים. ארצ׳י לא עוקב אחריכם באפליקציות ובאתרים של חברות אחרות, ולא מוכר או משכיר מידע של אף אחד.</p>
+  </section>
+
+  <section id="how-we-use">
+    <h2 class="sec"><span class="num">4.</span>איך אנחנו משתמשים במידע</h2>
+    <ul>
+      <li>כדי להקים ולנהל את החשבון שלכם ואת המשפחה שלכם בארצ׳י;</li>
+      <li>כדי למצוא חוגים, שיעורים ובילויים שמתאימים לילדים שלכם, קרוב לבית;</li>
+      <li>כדי להבין אתכם ולענות לכם (<a href="#ai">סעיף 5</a>);</li>
+      <li>כדי להזמין ולהירשם באתרי הספקים כשתבקשו, ולעקוב אחרי ההזמנות האלה, להזכיר לכם עליהן ולבטל אותן;</li>
+      <li>כדי לפנות למאמנים ולמורים בשבילכם כשתבקשו;</li>
+      <li>כדי לנהל את לוח הזמנים והתזכורות של המשפחה, בשיתוף עם בן או בת הזוג;</li>
+      <li>כדי לשלוח התראות — תזכורות, תשובות, ומדי פעם רעיון למשהו לעשות בסביבה. אפשר לכבות אותן בהגדרות ← התראות, או פשוט לבקש מארצ׳י;</li>
+      <li>כדי לשמור על ארצ׳י מאובטח ותקין, ולתקן תקלות;</li>
+      <li>כדי לעמוד בחובות שלנו לפי החוק.</li>
+    </ul>
+    <p>אנחנו משתמשים במידע על הילדים שלכם רק למטרות האלה — אף פעם לא לפרסום, ואף פעם לא כדי לבנות פרופיל של ילד.</p>
+  </section>
+
+  <section id="ai">
+    <h2 class="sec"><span class="num">5.</span>הבינה המלאכותית של ארצ׳י: Claude של Anthropic</h2>
+    <p>את השיחות של ארצ׳י, וחלק גדול מהעבודה שלו, מבצע <strong>Claude</strong>, מודל בינה מלאכותית של חברת <strong><bdi>Anthropic, PBC</bdi></strong> (ארה״ב). אנחנו שולחים ל־Anthropic רק את מה שכל משימה צריכה:</p>
+    <ul>
+      <li><strong>כשאתם מדברים עם ארצ׳י</strong> — באפליקציה, בקול, בוואטסאפ, בזמן ההרשמה או כשאתם מקלידים חיפוש: ההודעה שלכם וכל תמונה שאתם שולחים, השיחה עד כה, ופרטי המשפחה שהוא צריך כדי לעזור לכם. אלה הם השם הפרטי שלכם; השמות הפרטיים של הילדים, הכיתות, המגדר, בית הספר ותחומי העניין שלהם; היישוב שלכם; היום והחודש של יום הולדת קרוב; והתוכניות וההזמנות שלכם.</li>
+      <li><strong>כשהוא פונה בשבילכם למאמן או למורה</strong>: הפנייה (מה אתם מחפשים, בשביל מי, היישוב שלכם והשאלות שלכם), והתשובות שלהם.</li>
+      <li><strong>כשהוא קורא מייל של הזמנה</strong> ב־Gmail שלכם, שהמערכת שלנו לא מצליחה לקרוא בעצמה: את המייל הזה.</li>
+      <li><strong>כשהוא מזמין בשבילכם באתר של ספק</strong>: את הדפים של האתר, כדי שיוכל להתמצא בהם. פרטי המשפחה שממולאים בטופס מוחלפים בסימני מקום לפני שמשהו מגיע לבינה המלאכותית. אם ברישומים של הספק שם הילד מאוית אחרת, הוא עשוי להשוות את שמות הילד, הכיתה ותאריך הלידה שלו לשמות שהספק מציג, כדי לבחור את הילד הנכון.</li>
+      <li><strong>כשהוא מחפש בשבילכם משהו ברשת</strong>: החיפוש נעשה בכלי החיפוש וקריאת הדפים של Anthropic.</li>
+    </ul>
+    <p><strong>מה שהבינה המלאכותית לא רואה:</strong> מספרי תעודות הזהות, הצהרות הבריאות של הילדים ומספר כרטיס האשראי. הקוד שלנו ממלא אותם בטופס של הספק ומסתיר אותם בכל מה שמוצג לבינה המלאכותית; היא רואה רק את שמות השדות.</p>
+    <p>Anthropic מעבדת את המידע הזה כדי לנסח בשבילנו את התשובות של ארצ׳י. לפי התנאים שלה ללקוחות עסקיים, היא לא משתמשת בו כדי לאמן את מודלי הבינה המלאכותית שלה.</p>
+    <h3 class="sub">קול</h3>
+    <p>כשאתם מדברים לארצ׳י באפליקציה, זיהוי הדיבור של האייפון (Apple) הופך את הקול שלכם לטקסט. הודעות קוליות שאתם שולחים לארצ׳י בוואטסאפ מומרות לטקסט על ידי <strong>ElevenLabs</strong> (ארה״ב) לפני שארצ׳י קורא אותן.</p>
+    <p>בינה מלאכותית יכולה לטעות. בדקו מול הספק פרטים חשובים — תאריכים, גילים, מחירים ומקומות — לפני שאתם מסתמכים עליהם.</p>
+  </section>
+
+  <section id="sharing">
+    <h2 class="sec"><span class="num">6.</span>מי עוד מקבל את המידע</h2>
+    <h3 class="sub">חברות שעובדות בשבילנו</h3>
+    <p>כל אחת מהחברות האלה מטפלת במידע שלכם רק כדי לספק את השירות שלה לארצ׳י, ומחויבת — בחוזה איתנו או בתנאים שלה ללקוחות עסקיים — להגן עליו ברמה של המדיניות הזו.</p>
+    <ul>
+      <li><strong>Supabase</strong> — מסד הנתונים, ההתחברות, אחסון הקבצים ופונקציות השרת שלנו. השרתים שלה עבור ארצ׳י נמצאים בהודו (<bdi>Amazon Web Services</bdi>, מומבאי).</li>
+      <li><strong>Google Cloud</strong> — מפעיל את שירות ההזמנות של ארצ׳י, בישראל (תל אביב).</li>
+      <li><strong>Anthropic</strong> — Claude, הבינה המלאכותית של ארצ׳י (<a href="#ai">סעיף 5</a>).</li>
+      <li><strong>ElevenLabs</strong> — ממירה לטקסט הודעות קוליות מוואטסאפ.</li>
+      <li><strong>Resend</strong> — שולחת את המיילים שארצ׳י כותב מהכתובת <bdi>bookings@archyy.com</bdi>, ומקבלת מיילים שנשלחים לכתובות של <bdi>archyy.com</bdi>.</li>
+      <li><strong>Meta (וואטסאפ)</strong> — מעבירה את ההודעות כשאתם מדברים עם ארצ׳י בוואטסאפ, וכשארצ׳י כותב למאמנים ממספר הוואטסאפ שלו. גם התנאים ומדיניות הפרטיות של וואטסאפ חלים על ההודעות האלה.</li>
+      <li><strong>Google</strong> — התחברות עם Google; Gmail, אם תחברו אותו (<a href="#google">סעיף 7</a>); ו־Google Maps, שהופך את המיקום של הטלפון, או את מה שאתם מקלידים בחיפוש הכתובת, לכתובת.</li>
+      <li><strong>Apple</strong> — התחברות עם Apple; התראות; מחזיק המפתחות של iCloud, שמסנכרן את כספת המשפחה בין המכשירים שלכם בהצפנה מקצה לקצה; זיהוי דיבור; מפות Apple כגיבוי לאיתור כתובות; ו־Apple Wallet לכרטיסים שתוסיפו.</li>
+    </ul>
+    <h3 class="sub">אנשים וגופים שאתם פונים אליהם דרך ארצ׳י</h3>
+    <ul>
+      <li><strong>ספקי פעילויות ואתרי הזמנות</strong> — מועדונים, מתנ״סים, מערכות עירוניות, אטרקציות ואתרי כרטיסים. כשאתם מאשרים הזמנה, ארצ׳י מוסר לספק את הפרטים שהטופס שלו מבקש: למשל את שם הילד, מספר תעודת הזהות, תאריך הלידה, בית הספר, קופת החולים והצהרת הבריאות שלו, ואת השם, הטלפון, הדוא״ל והכתובת שלכם. התשלום נעשה בדף התשלום של הספק עצמו. הספקים משתמשים במידע הזה כגופים עצמאיים, לפי התנאים ומדיניות הפרטיות שלהם.</li>
+      <li><strong>מאמנים, מורים פרטיים ומורים שארצ׳י פונה אליהם בשבילכם</strong> — הפנייה שמתוארת ב<a href="#ai">סעיף 5</a>. ארצ׳י לא מוסר להם את מספר הטלפון או את הדוא״ל שלכם, אלא אם תבקשו. אם אפשר להשיג מישהו רק בפייסבוק או באינסטגרם, ארצ׳י מכין את ההודעה ואתם שולחים אותה מהחשבון שלכם.</li>
+      <li><strong>בן או בת הזוג</strong> — אחרי שהם מצטרפים למשפחה שלכם בארצ׳י, שניכם רואים את הילדים, התוכניות וההזמנות של המשפחה.</li>
+    </ul>
+    <h3 class="sub">כשהחוק מחייב</h3>
+    <p>אנחנו עשויים למסור מידע כשהחוק או בית משפט מחייבים זאת, או כשזה נדרש כדי להגן על שלומו של אדם. אם ארצ׳י יתמזג או יימכר, המדיניות הזו תמשיך לחול על המידע שלכם, ונודיע לכם לפני שמשהו ישתנה.</p>
+    <p><strong>אנחנו אף פעם לא מוכרים או משכירים את המידע שלכם, ואף פעם לא משתפים אותו עם מפרסמים או עם סוחרי מידע.</strong></p>
+  </section>
+
+  <section id="google">
+    <h2 class="sec"><span class="num">7.</span>מידע ממשתמשי Google</h2>
+    <p><strong>התחברות עם Google.</strong> אם תתחברו עם Google, נקבל מ־Google את כתובת הדוא״ל ואת פרטי הפרופיל הבסיסיים שלכם. אנחנו שומרים את כתובת הדוא״ל, לא את השם.</p>
+    <p><strong>Gmail.</strong> אם תחברו את Gmail, אתם מתירים לארצ׳י לקרוא, לכתוב ולשלוח מיילים בחשבון Gmail שלכם (ההרשאה <bdi dir="ltr">gmail.modify</bdi> של Google). ארצ׳י משתמש בה רק כדי:</p>
+    <ul>
+      <li>למצוא ולקרוא אישורי הזמנה, כרטיסים, קבלות וקודים מספקים, כדי שההזמנות ולוח הזמנים שלכם יהיו מעודכנים;</li>
+      <li>לשלוח מהכתובת שלכם את המיילים שתבקשו — למשל ביטול לספק;</li>
+      <li>לשלוח לכם הודעה קצרה אחת שמאשרת שהחיבור עובד.</li>
+    </ul>
+    <p>ארצ׳י לא מוחק את המיילים שלכם ולא משתמש בהם לשום דבר אחר.</p>
+    <p><strong>השימוש של ארצ׳י במידע שמתקבל מממשקי ה־API של Google, והעברתו לכל אפליקציה אחרת, יעמדו ב<a href="https://developers.google.com/terms/api-services-user-data-policy">מדיניות נתוני המשתמשים של שירותי ה־API של Google</a> (<bdi>Google API Services User Data Policy</bdi>), כולל דרישות השימוש המוגבל (<bdi>Limited Use</bdi>).</strong> בפרט, מידע מה־Gmail שלכם אף פעם לא משמש לפרסום, אף פעם לא נמכר, אף פעם לא משמש לאימון מודלים של בינה מלאכותית (שלנו או של אחרים), ואנשים לא קוראים אותו — אלא באישורכם, לצורכי אבטחה או כשהחוק מחייב. הוא משותף רק עם השירותים שעוזרים לארצ׳י לקרוא אותו בשבילכם: Supabase, שמאחסנת אותו; Anthropic, למייל שהמערכת שלנו לא מצליחה לקרוא בעצמה (<a href="#ai">סעיף 5</a>); ושירות ההזמנות של ארצ׳י ב־Google Cloud, לקוד שספק שולח לכם במייל במהלך הזמנה.</p>
+    <p>אפשר לנתק את Gmail באפליקציה, או להסיר את הגישה של ארצ׳י בחשבון Google שלכם, בכתובת <a href="https://myaccount.google.com/permissions"><bdi>myaccount.google.com/permissions</bdi></a>. מחיקת החשבון בארצ׳י מסירה גם את הגישה.</p>
+    <p><strong>יומן.</strong> ארצ׳י עובד עם היומן של האייפון שלכם — עם כל החשבונות שמחוברים אליו, כולל של Google — דרך הרשאת היומן של Apple. הוא לא משתמש ישירות בשירות היומן של Google.</p>
+  </section>
+
+  <section id="childrens-data">
+    <h2 class="sec"><span class="num">8.</span>ילדים</h2>
+    <div class="child-box">
+      <span class="pill">ארצ׳י מיועד להורים</span>
+      <p>חשבון דורש מבוגר בן 18 ומעלה. ילדים לא מתחברים לארצ׳י ולא משתמשים בו.</p>
+      <span class="pill">אתם מוסרים לנו את פרטי הילדים</span>
+      <p>המידע על הילדים שלכם הוא מה שאתם, ההורים או האפוטרופוסים, מוסרים לנו. כשאתם מוסיפים אותו, אתם מאשרים שאתם רשאים לעשות זאת.</p>
+      <span class="pill">רק בשבילם</span>
+      <p>אנחנו משתמשים בו רק כדי למצוא, להזמין ולנהל את הפעילויות של הילדים שלכם. אנחנו לא מפרסמים לילדים, לא בונים עליהם פרופילים ולא מוכרים את המידע שלהם. הפרטים הרגישים ביותר שלהם — מספרי תעודות הזהות והצהרות הבריאות — נשארים בכספת המשפחה שבטלפון שלכם.</p>
+      <span class="pill">השליטה בידיים שלכם</span>
+      <p>אפשר לשנות או למחוק את הפרטים של ילד בכל עת באפליקציה. אם אתם חושבים שילד מסר לנו מידע, כתבו ל־<a href="mailto:hello@archyy.com"><bdi>hello@archyy.com</bdi></a> ונמחק אותו.</p>
+    </div>
+  </section>
+
+  <section id="retention">
+    <h2 class="sec"><span class="num">9.</span>כמה זמן אנחנו שומרים מידע · מחיקת החשבון</h2>
+    <p>אנחנו שומרים את המידע שלכם כל עוד החשבון שלכם פתוח. פרט שאתם מוחקים — ילד, שדה, הודעה קולית — נמחק כשאתם מוחקים אותו. קודים חד־פעמיים נשמרים לא יותר מ־10 דקות.</p>
+    <p><strong>אפשר למחוק את החשבון באפליקציה בכל עת:</strong> הקישו על כפתור המשפחה וההגדרות בראש המסך, ואז <strong>הגדרות ← חשבון ← מחיקת החשבון</strong>. כשתעשו זאת:</p>
+    <ul>
+      <li>החשבון שלכם, פרטי המשפחה, הילדים, רשומות ההזמנות, השיחות עם ארצ׳י, ההודעות הקוליות, הכרטיסים, הקישור לוואטסאפ והחשבונות המחוברים נמחקים מהשרתים שלנו מיד, והגישה של ארצ׳י ל־Gmail שלכם ולהתחברות עם Apple מבוטלת;</li>
+      <li>באייפון שלכם נמחקים כספת המשפחה, הרשומות של ארצ׳י ביומן ונתוני האפליקציה;</li>
+      <li>אם אתם חולקים את המשפחה עם בן או בת הזוג, נמחקים רק החשבון שלכם והדברים שלכם — המשפחה, הילדים וההזמנות נשארים אצל ההורה השני;</li>
+      <li>הרשמות שכבר ביצעתם <strong>לא</strong> מבוטלות, והספקים שומרים את הרשומות שלהם לפי המדיניות שלהם; הודעות שנשלחו בוואטסאפ או בדוא״ל נשארות גם אצל מי שקיבל אותן;</li>
+      <li>אנחנו שומרים רק ספירות שימוש אנונימיות, בלי שום דבר שמצביע עליכם או על הילדים שלכם, ושורת יומן שמתעדת שחשבון נמחק, עם מספרים בלבד.</li>
+    </ul>
+    <p>עותקים בגיבויים השוטפים של ספק האחסון שלנו נדרסים במחזור הגיבוי הרגיל שלו.</p>
+  </section>
+
+  <section id="security">
+    <h2 class="sec"><span class="num">10.</span>אבטחה</h2>
+    <ul>
+      <li>כל מה שארצ׳י שולח עובר בחיבורים מוצפנים.</li>
+      <li>כספת המשפחה משתמשת במחזיק המפתחות של Apple. הכרטיס שלכם נשאר באייפון הזה ונפתח רק עם Face ID. מספרי תעודות הזהות והצהרות הבריאות מסונכרנים בין המכשירים שלכם דרך מחזיק המפתחות של iCloud, שמוצפן מקצה לקצה.</li>
+      <li>מפתחות גישה ופרטי התחברות לחשבונות מחוברים נשמרים מוצפנים.</li>
+      <li>כל משפחה יכולה לגשת רק למידע שלה.</li>
+      <li>הבינה המלאכותית לא רואה את הערכים שבכספת, וסיסמאות, קודים ופרטי כרטיס מוסרים מתיעוד ההזמנות לפני שהוא נשמר.</li>
+    </ul>
+    <p>אף מערכת אינה מאובטחת לחלוטין. אם אירוע אבטחה יפגע במידע שלכם, נודיע לכם ולרשות להגנת הפרטיות, כפי שהחוק מחייב.</p>
+  </section>
+
+  <section id="your-rights">
+    <h2 class="sec"><span class="num">11.</span>הזכויות שלכם</h2>
+    <p>לפי חוק הגנת הפרטיות, אתם יכולים לבקש לעיין במידע שאנחנו מחזיקים עליכם, ולבקש שנתקן או נמחק אותו אם הוא שגוי, חסר, לא ברור או לא מעודכן. אתם יכולים לבטל הרשאה בכל עת — לנתק את Gmail או את וואטסאפ, לכבות את המיקום, היומן או ההתראות בהגדרות של האייפון, או למחוק את החשבון.</p>
+    <p>את רוב הדברים האלה אפשר לעשות לבד באפליקציה: כספת המשפחה ודף המשפחה מציגים את פרטי המשפחה ומאפשרים לשנות אותם. לכל דבר אחר כתבו ל־<a href="mailto:hello@archyy.com"><bdi>hello@archyy.com</bdi></a> מהכתובת שאיתה אתם מתחברים, ונענה תוך 30 יום.</p>
+    <p>אם התשובה שלנו לא תספק אתכם, תוכלו להתלונן ברשות להגנת הפרטיות.</p>
+  </section>
+
+  <section id="transfers">
+    <h2 class="sec"><span class="num">12.</span>מידע שעובר לחו״ל</h2>
+    <p>חלק מהחברות שב<a href="#sharing">סעיף 6</a> שומרות או מעבדות מידע מחוץ לישראל: מסד הנתונים שלנו נמצא בהודו, ו־Anthropic, ElevenLabs, Resend, Apple, Google ו־Meta הן חברות אמריקאיות שפועלות גם במדינות אחרות. אנחנו מעבירים מידע לחו״ל רק לחברות שמגנות עליו כפי שמתואר במדיניות הזו, כפי שמתירות תקנות הגנת הפרטיות (העברת מידע אל מאגרי מידע שמחוץ לגבולות המדינה), התשס״א-2001.</p>
+  </section>
+
+  <section id="cookies">
+    <h2 class="sec"><span class="num">13.</span>עוגיות ומעקב</h2>
+    <p>באפליקציה של ארצ׳י אין כלי פרסום או ניתוח נתונים, והיא לא עוקבת אחריכם באפליקציות ובאתרים של חברות אחרות. האתר <bdi>archyy.com</bdi> לא שומר עוגיות (cookies) ולא מפעיל כלי ניתוח; הוא מאוחסן ב־GitHub Pages, ששומרת יומני ביקורים שגרתיים לצורכי אבטחה. כשהאפליקציה פותחת אתר של ספק לצורך הזמנה, האתר עשוי לשמור עוגיות משלו; האפליקציה מוחקת אותן כשאתם מוחקים את החשבון.</p>
+  </section>
+
+  <section id="policy-changes">
+    <h2 class="sec"><span class="num">14.</span>שינויים במדיניות</h2>
+    <p>כשנשנה את המדיניות, נעדכן את התאריך בראש העמוד. אם השינוי משמעותי — למשל סוג מידע חדש, או חברה חדשה שמקבלת אותו — נודיע לכם באפליקציה לפני שהוא ייכנס לתוקף.</p>
+  </section>
+
+  <section id="contact">
+    <h2 class="sec"><span class="num">15.</span>יצירת קשר</h2>
+    <p>שאלות, בקשות ותלונות בנושא פרטיות: <a href="mailto:hello@archyy.com"><bdi>hello@archyy.com</bdi></a>.</p>
+  </section>
+
+  <div class="footer">
+    <p>ארצ׳י (Archyy) &nbsp;·&nbsp; <a href="terms-he.html">תנאי השימוש</a> &nbsp;·&nbsp; <a href="privacy.html" lang="en" hreflang="en">Privacy Policy in English</a> &nbsp;·&nbsp; <a href="mailto:hello@archyy.com"><bdi>hello@archyy.com</bdi></a></p>
+    <p>&copy; 2026 Archyy</p>
+  </div>
+
+</div>
+</body>
+</html>
