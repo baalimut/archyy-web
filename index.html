@@ -31,10 +31,14 @@
       var(--bg);
     color:var(--ink); min-height:100svh;
     display:flex; align-items:center; justify-content:center;
-    padding:calc(32px + env(safe-area-inset-top)) 22px calc(32px + env(safe-area-inset-bottom));
+    padding:0 22px;
     text-align:center; -webkit-font-smoothing:antialiased;
   }
-  main{width:100%; max-width:560px}
+  /* "Archyy." alone at the exact centre of the first screen; everything else is one block anchored to the bottom of that
+     screen, and on a short screen it flows on below the wordmark and the page scrolls (founder 2026-12-15 14:43) */
+  main{width:100%; max-width:560px; display:flex; flex-direction:column;
+       min-height:100vh; min-height:100svh; padding-top:calc(50vh - 25px); padding-top:calc(50svh - 25px)}
+  .below{margin-top:auto; padding:40px 0 calc(32px + env(safe-area-inset-bottom))}
   /* "Archyy." exactly as the app sets it on its sign-in screen (56pt): SF Pro Heavy outlines, raspberry (dark: lighter raspberry) */
   .wordmark{display:block; height:50px; width:auto; margin:0 auto 6px}
   h1{font-size:clamp(26px,6vw,36px); line-height:1.15; letter-spacing:-.4px; margin:14px auto 10px; max-width:16ch; text-wrap:balance}
@@ -55,13 +59,15 @@
       <source srcset="/assets/wordmark-dark.svg" media="(prefers-color-scheme: dark)">
       <img class="wordmark" src="/assets/wordmark.svg" alt="Archyy" width="183" height="50">
     </picture>
+    <div class="below">
     <h1>Kids' activities, together.</h1>
     <p class="lede">Discover and book activities, private lessons and entertainment for your children — organised with your whole family, in one place.</p>
     <p class="soon">Coming soon to iPhone</p>
     <footer>
       <a href="/privacy.html">Privacy</a> &nbsp;·&nbsp; <a href="/terms.html">Terms</a> &nbsp;·&nbsp; info@archyy.com
-      <div class="operator">Archyy is operated by Abraham Central Asia Alliance Ltd (company no. 517243267) · 3 HaTsedef, Herzeliyya 4655202, Israel · <span style="white-space:nowrap">+972 54-915-6363</span></div>
+      <div class="operator">Archyy is operated by Abraham Central Asia Alliance Ltd (company no. 517243267) · <span style="white-space:nowrap">3 HaTsedef, Herzeliyya 4655202, Israel</span> · <span style="white-space:nowrap">+972 54-915-6363</span></div>
     </footer>
+    </div>
   </main>
 </body>
 </html>
