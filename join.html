@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Join your family on Archyy</title>
-<meta name="description" content="You've been invited as a co-guardian on Archyy. Tap to join and you'll share the same calendar, bookings and reminders.">
+<title>You're invited to a family on Archyy</title>
+<meta name="description" content="You've been invited to a family on Archyy — the same kids, activities and calendar.">
 
 <!-- Open Graph — the WhatsApp / iMessage / Telegram preview card -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Archyy">
-<meta property="og:title" content="Join our family on Archyy">
-<meta property="og:description" content="You're invited as a co-guardian — tap to join and see the same calendar, bookings and reminders.">
+<meta property="og:title" content="You're invited to a family on Archyy">
+<meta property="og:description" content="Tap to join — the same kids, activities and calendar.">
 <meta property="og:image" content="https://archyy.com/assets/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://archyy.com/join">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Join our family on Archyy">
-<meta name="twitter:description" content="You're invited as a co-guardian — tap to join and see the same calendar, bookings and reminders.">
+<meta name="twitter:title" content="You're invited to a family on Archyy">
+<meta name="twitter:description" content="Tap to join — the same kids, activities and calendar.">
 <meta name="twitter:image" content="https://archyy.com/assets/og-card.png">
 
 <meta name="theme-color" content="#F7F3EC">
@@ -43,15 +43,8 @@
     box-shadow:0 18px 50px -24px rgba(90,30,60,.30), 0 2px 10px -4px rgba(90,30,60,.10);
   }
   .wordmark{height:42px; width:auto; margin:0 auto}
-  .mascot{width:168px; height:auto; margin:12px auto 2px; display:block}
   h1{font-size:25px; line-height:1.2; margin:6px 0 6px; letter-spacing:-.2px}
   .lede{font-size:15.5px; line-height:1.5; color:var(--soft); margin:0 auto 22px; max-width:34ch}
-  .codewrap{
-    background:var(--code-bg); border:1px solid var(--hair); border-radius:16px;
-    padding:14px 16px; margin:0 0 18px;
-  }
-  .codelabel{font-size:11.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--soft); margin:0 0 6px}
-  .code{font-size:30px; font-weight:800; letter-spacing:.14em; color:var(--brand); font-variant-numeric:tabular-nums; word-break:break-all}
   .btn{
     display:block; width:100%; border:0; cursor:pointer;
     background:var(--brand); color:#fff; font:inherit; font-weight:700; font-size:17px;
@@ -63,11 +56,9 @@
   .btn + .btn{margin-top:10px}
   .btn-ghost{background:transparent; color:var(--brand-ink); border:1.5px solid var(--hair); font-weight:600}
   .note{font-size:14px; line-height:1.5; color:var(--brand-ink); background:var(--code-bg); border:1px solid var(--hair); border-radius:12px; padding:12px 14px; margin:12px 0 0; text-align:left}
-  .copy{
-    margin-top:10px; background:transparent; color:var(--brand-ink); border:0; cursor:pointer;
-    font:inherit; font-weight:600; font-size:14.5px; padding:8px;
-  }
-  .copy:active{opacity:.6}
+  .open{display:inline-block; margin-top:14px; color:var(--brand-ink); font-weight:600; font-size:14.5px; text-decoration:none; padding:8px}
+  .open:active{opacity:.6}
+  [dir=rtl] .note{text-align:right}
   .hint{font-size:13px; line-height:1.5; color:var(--soft); margin:16px auto 0; max-width:32ch}
   footer{margin-top:22px; font-size:12px; color:var(--soft)}
   footer a{color:var(--soft)}
@@ -78,23 +69,15 @@
 </style>
 </head>
 <body>
-  <main class="card">
+  <main class="card" id="card">
     <img class="wordmark" src="/assets/wordmark.png" alt="Archyy">
-    <img class="mascot" src="/assets/mascot.png" alt="">
-    <h1 id="title">You're invited to join a family on Archyy</h1>
-    <p class="lede">Once you join, you'll see the same calendar, bookings and reminders — and get the messages about events.</p>
+    <h1 id="title"></h1>
+    <p class="lede" id="lede"></p>
 
-    <div class="codewrap">
-      <p class="codelabel">Your invite code</p>
-      <p class="code" id="code">— — — —</p>
-    </div>
-
-    <a class="btn" id="getBtn" href="#">Get the app &amp; join</a>
-    <a class="btn btn-ghost" id="openBtn" href="#">I already have Archyy</a>
-    <button class="copy" id="copyBtn" type="button">Copy code</button>
+    <a class="btn" id="getBtn" href="#"></a>
     <p class="note" id="note" hidden></p>
-
-    <p class="hint" id="hint">Tap <b>Get the app &amp; join</b> — once you install and open Archyy, your invite applies automatically and you land straight on the family. No code to type, no setup. (Already have the app? Tap <b>I already have Archyy</b>.)</p>
+    <p class="hint" id="hint"></p>
+    <a class="open" id="openLink" href="#"></a>
 
     <footer>
       <a href="/privacy.html">Privacy</a> &nbsp;·&nbsp; <a href="/terms.html">Terms</a> &nbsp;·&nbsp; hello@archyy.com
@@ -102,74 +85,86 @@
   </main>
 
 <script>
+  // The co-parent invite (founder 2026-12-14 22:16): the inviter's family by name and ONE button, "Get Archyy". The tap
+  // keeps the invitation (the clipboard: the canonical link) and goes to the App Store / TestFlight. On the first launch the
+  // app finds a link on the clipboard without any prompt and offers Apple's Paste button; one tap brings the invitation in.
+  // The code is never shown: it rides in the link. "Already have Archyy?" opens the app on the invitation (kinder://).
   (function () {
     var params = new URLSearchParams(location.search);
     var raw = params.get('code') || '';
-    // also support the path form /join/CODE
-    if (!raw) {
+    if (!raw) {                                   // the path form /join/CODE
       var segs = location.pathname.split('/').filter(Boolean);
       var i = segs.indexOf('join');
       if (i >= 0 && segs[i + 1]) raw = segs[i + 1];
     }
     var code = raw.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
-    var codeEl = document.getElementById('code');
-    var openBtn = document.getElementById('openBtn');
-    var copyBtn = document.getElementById('copyBtn');
+    var from = (params.get('from') || '').trim().slice(0, 40);
+    var he = /^he\b|^iw\b/i.test(navigator.language || '') || params.get('lang') === 'he';
 
-    var getBtn = document.getElementById('getBtn');
-    var note = document.getElementById('note');
-    // ↓↓ Paste the App Store link here once Archyy is published. Until then, "Get the app & join" still
-    //    copies the invite to the clipboard, so the deferred hand-off is already in place and testable.
+    // ↓↓ The App Store link once Archyy is published (until then a public TestFlight link, https://testflight.apple.com/join/…).
     var APP_STORE_URL = '';
-    // The FULL invite URL is what we hand off via the clipboard: the freshly-installed app reads it on
-    // first launch and joins automatically (deferred deep link). The bare code stays for manual entry.
-    var inviteUrl = code ? (location.origin + '/join?code=' + encodeURIComponent(code)) : '';
 
-    function copyText(text, onDone) {
+    function q(id) { return document.getElementById(id); }
+    var T = he ? {
+      title: from ? 'הוזמנת למשפחה של ' + from : 'הוזמנת להצטרף למשפחה בארצ׳י',
+      lede: from ? 'קיבלת הזמנה מ' + (/^[\u0590-\u05FF]/.test(from) ? '' : '-') + from + ' לארצ׳י, כדי ששניכם תראו את אותם הילדים, החוגים והיומן.'
+                 : 'הצטרפו למשפחה בארצ׳י, ותראו את אותם הילדים, החוגים והיומן.',
+      get: 'להורדת ארצ׳י',
+      hint: 'אחרי ההתקנה פתחו את ארצ׳י והקישו על ״הדבקה״ — ההזמנה תחכה לכם שם. לא הופיעה? הקישו שוב על הקישור בוואטסאפ.',
+      open: 'כבר יש לכם ארצ׳י? לפתיחת ההזמנה',
+      saved: 'ההזמנה נשמרה. ארצ׳י עוד לא בחנות האפליקציות — כשתתקינו ותפתחו אותה, הקישו על ״הדבקה״ ותגיעו ישר למשפחה.',
+      missing: 'בקישור הזה חסרה ההזמנה. בקשו ממי שהזמין אתכם לשלוח אותה שוב.'
+    } : {
+      title: from ? "You're invited to " + from + "'s family" : "You're invited to a family on Archyy",
+      lede: from ? from + ' invited you to Archyy, so you both see the same kids, activities and calendar.'
+                 : 'Join the family on Archyy and see the same kids, activities and calendar.',
+      get: 'Get Archyy',
+      hint: "Once it's installed, open Archyy and tap Paste — your invitation will be waiting. Not there? Tap the link in WhatsApp again.",
+      open: 'Already have Archyy? Open the invitation',
+      saved: "Your invitation is saved. Archyy isn't in the App Store yet — once you install it and open it, tap Paste and you'll go straight to the family.",
+      missing: 'This link is missing its invitation. Ask whoever invited you to send it again.'
+    };
+    if (he) { document.documentElement.lang = 'he'; document.documentElement.dir = 'rtl'; }
+    document.title = T.title;
+    q('title').textContent = T.title;
+    q('lede').textContent = T.lede;
+    q('getBtn').textContent = T.get;
+    q('hint').textContent = T.hint;
+    q('openLink').textContent = T.open;
+
+    if (!code) {
+      q('lede').textContent = T.missing;
+      q('getBtn').style.display = 'none';
+      q('hint').style.display = 'none';
+      q('openLink').style.display = 'none';
+      return;
+    }
+    // The canonical link, whatever host served this page: what the app reads (archyy.com only).
+    var invite = 'https://archyy.com/join?code=' + encodeURIComponent(code) + (from ? '&from=' + encodeURIComponent(from) : '');
+    q('openLink').setAttribute('href', 'kinder://join?code=' + encodeURIComponent(code) + (from ? '&from=' + encodeURIComponent(from) : ''));
+
+    function keep(onDone) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(onDone, onDone); return;
+        navigator.clipboard.writeText(invite).then(onDone, onDone); return;
       }
       try {
-        var r = document.createRange(); r.selectNodeContents(codeEl);
-        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
-        document.execCommand('copy');
+        var t = document.createElement('textarea'); t.value = invite; t.setAttribute('readonly', '');
+        t.style.position = 'absolute'; t.style.left = '-9999px'; document.body.appendChild(t);
+        t.select(); document.execCommand('copy'); document.body.removeChild(t);
       } catch (e) {}
       onDone();
     }
 
-    if (code) {
-      codeEl.textContent = code;
-      // Existing-app users: open straight into the join step via the custom scheme.
-      openBtn.setAttribute('href', 'kinder://join?code=' + encodeURIComponent(code));
-    } else {
-      document.getElementById('title').textContent = 'Join a family on Archyy';
-      codeEl.textContent = 'No code in this link';
-      openBtn.setAttribute('href', 'kinder://join');
-      copyBtn.style.display = 'none';
-      getBtn.style.display = 'none';
-      document.getElementById('hint').textContent = 'This invite link is missing its code. Ask whoever invited you to resend it, or open the Archyy app and enter the code by hand.';
-    }
-
-    // PRIMARY (new co-guardian, no app): stash the invite on the clipboard, then head to the App Store.
-    // On first launch the freshly-installed app reads the clipboard and joins automatically.
-    getBtn.addEventListener('click', function (e) {
+    // ONE tap: the invitation is kept, then the App Store (TestFlight until launch).
+    q('getBtn').addEventListener('click', function (e) {
       e.preventDefault();
-      if (!inviteUrl) return;
-      copyText(inviteUrl, function () {
+      keep(function () {
         if (APP_STORE_URL) { window.location.href = APP_STORE_URL; }
-        else { note.hidden = false; note.textContent = 'Your invite is saved to this device. Archyy hits the App Store soon — install it, open it, and you’ll go straight to joining.'; }
+        else { q('note').hidden = false; q('note').textContent = T.saved; }
       });
     });
-
-    // Also prime the clipboard when an existing user taps Open, so a later install still picks it up.
-    openBtn.addEventListener('click', function () { if (inviteUrl) copyText(inviteUrl, function () {}); });
-
-    copyBtn.addEventListener('click', function () {
-      if (!code) return;
-      copyText(code, function () {
-        copyBtn.textContent = 'Copied ✓'; setTimeout(function () { copyBtn.textContent = 'Copy code'; }, 1600);
-      });
-    });
+    // Opening the app also keeps it (a later fresh install still finds it).
+    q('openLink').addEventListener('click', function () { keep(function () {}); });
   })();
 </script>
 </body>
