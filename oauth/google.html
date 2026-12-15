@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WophMSBq3Cxp4k3LIcDpaXeT3upA2fr9UE/7dzLR0+k='; style-src 'sha256-DsgMi/o7T/NdUR45AhllFWbGK+u5CL/q75E6t4SC8lE='; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Archyy</title>
+<!-- Google's return address for "Connect Gmail" (Google brand verification needs it on archyy.com, 2026-12-15).
+     It only passes Google's answer on to Archyy's server: no other script, nothing stored or shown. -->
+<style>
+  :root{--bg:#F7F3EC;--ink:#2A2630;--soft:#6E6A77}
+  @media (prefers-color-scheme: dark){:root{--bg:#171320;--ink:#F3EEF6;--soft:#A79FB2}}
+  html,body{margin:0;height:100%}
+  body{display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--soft);
+       font:16px/1.5 ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;
+       text-align:center;padding:0 24px;-webkit-font-smoothing:antialiased}
+</style>
+</head>
+<body>
+<p id="m">Connecting your Gmail to Archyy…</p>
+<noscript><p>Please turn on JavaScript to finish connecting Gmail to Archyy.</p></noscript>
+<script>
+(function () {
+  // Google's answer (an authorization code + state, or an error) goes straight on to Archyy's server, unchanged.
+  // Nothing is kept, logged or shown here; the address bar is cleared before leaving.
+  var q = location.search, m = document.getElementById("m");
+  if (q.length > 1) {
+    history.replaceState(null, "", location.pathname);
+    location.replace("https://fbcvyzsaahxngyermqfh.supabase.co/functions/v1/ci-gmail-callback" + q + "&via=archyy");
+    setTimeout(function () { m.textContent = "You can close this window and go back to Archyy."; }, 4000);
+  } else {
+    m.textContent = "This page finishes connecting Gmail to Archyy. You can close it.";
+  }
+})();
+</script>
+</body>
+</html>
