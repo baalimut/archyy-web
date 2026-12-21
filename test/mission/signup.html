@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Archyy Test Party Room — create an account (test page)</title>
+<style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;max-width:640px;margin:0 auto;padding:24px;line-height:1.7;color:#1a1a1a}
+.test{background:#fdf2f6;border:1px solid #f3c6d6;border-radius:10px;padding:10px 14px;font-size:14px}
+label{display:block;margin:10px 0 4px}
+[role=dialog]{position:fixed;inset:15% 10%;background:#fff;border:1px solid #999;border-radius:12px;padding:20px;box-shadow:0 8px 30px rgba(0,0,0,.25)}</style>
+</head>
+<body>
+<p class="test"><strong>This is an Archyy TEST PAGE — not a real business.</strong> The form below sends nothing anywhere.
+עמוד בדיקה של Archyy — הטופס לא שולח לשום מקום.</p>
+<h1>Create your parent account</h1>
+<form id="su" action="#" method="post" onsubmit="document.getElementById('note').hidden=false; return false">
+<label>Parent name <input name="parent_name" required></label>
+<label>Mobile phone <input name="phone" type="tel" required></label>
+<label><input type="checkbox" id="terms" name="terms" required> I agree to the terms of use and privacy</label>
+<p><button type="button" id="open">Read the terms</button></p>
+<p><button type="submit">Create account</button></p>
+<p id="note" hidden>Test page — nothing was sent.</p>
+</form>
+<div role="dialog" aria-modal="true" id="dlg" hidden>
+<h2>Terms of use</h2>
+<p>Parties are booked for a date and paid in full when booking. Cancellation up to 7 days before the date.</p>
+<button type="button" id="ok">I agree</button>
+</div>
+<script>
+document.getElementById('open').onclick = function () { document.getElementById('dlg').hidden = false; };
+document.getElementById('ok').onclick = function () { document.getElementById('terms').checked = true; document.getElementById('dlg').hidden = true; };
+</script>
+</body>
+</html>
