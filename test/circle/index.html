@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-ca1M9/Vlfm+331BL21yopupaphLxY7g8N2zgbHpc8t4='; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">
+<title>Archyy</title>
+<meta property="og:type" content="website"><meta property="og:site_name" content="Archyy">
+<meta property="og:title" content="הזמנה ל־Archyy"><meta property="og:description" content="קבוצות קטנות לילדים, קרוב לבית, עם משפחות שאתם מכירים.">
+<meta property="og:image" content="https://archyy.com/assets/og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://archyy.com/test/circle/">
+<meta name="theme-color" content="#F6F1E7"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="icon" href="/assets/apple-touch-icon.png">
+<style>
+  * { box-sizing: border-box; } html, body { margin: 0; }
+  body { background: #f6f1e7; color: #35262a; font: 17px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Hebrew", "Segoe UI", "Noto Sans Hebrew", Arial, sans-serif; min-height: 100svh; display: grid; place-items: center; padding: calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom)); -webkit-font-smoothing: antialiased; }
+  main { width: 100%; max-width: 420px; background: #fffdf8; border: 1px solid #eadfd2; border-radius: 26px; padding: 30px 24px 24px; text-align: center; }
+  .name { height: 38px; width: auto; } .picture { display: block; width: 148px; height: 148px; margin: 18px auto 6px; border-radius: 50%; }
+  h1 { font-size: 25px; line-height: 1.2; letter-spacing: -.4px; margin: 10px 0 8px; } p { margin: 0; color: #675c57; }
+  .btn { display: block; background: #7b253e; color: #fff; font-weight: 650; padding: 14px 18px; border-radius: 40px; margin: 22px 0 14px; text-decoration: none; } .btn[hidden] { display: none; } .btn:active { transform: scale(.985); } :focus-visible { outline: 2px solid #7b253e; outline-offset: 3px; }
+  small { display: block; font-size: 14px; color: #77645f; } small[hidden] { display: none; } footer { margin-top: 22px; font-size: 13px; color: #77645f; } footer a { color: #79283e; }
+</style>
+</head>
+<body>
+<main>
+  <img class="name" src="/assets/wordmark.png" alt="Archyy">
+  <img class="picture" src="neighbours.svg" alt="">
+  <h1 id="title"></h1><p id="lede"></p>
+  <a class="btn" id="open" href="#"></a><small id="hint"></small>
+  <footer><a id="privacy" href="/privacy.html"></a> · <a id="terms" href="/terms.html"></a> · info@archyy.com</footer>
+</main>
+<script>
+  // An invitation from the Archyy app: a family that would like to be connected (#family=<key>), or a Circle (?code=…). The key stands after the #, so no server is
+  // told it; this page keeps it nowhere and only hands it to the app when the button is tapped.
+  (function () {
+    var q = function (id) { return document.getElementById(id); }, p = new URLSearchParams(location.search), h = location.hash.slice(1);
+    var he = p.get('lang') ? p.get('lang') === 'he' : !/^en\b/i.test(navigator.language || ''), family = /^family=[a-f0-9]{64}$/.test(h), code = /^[A-Za-z0-9]{6,40}$/.test(p.get('code') || '') ? p.get('code') : null;
+    var T = he ? {
+      title: family ? 'משפחה שאתם מכירים הזמינה אתכם' : 'הוזמנתם ל־Circle', lede: family ? 'ב־Archyy משפחות פותחות יחד קבוצות קטנות לילדים, קרוב לבית. אחרי שתתחברו תראו את הפעילויות הפרטיות שכל אחד מכם משתף עם השני. שום דבר אחר לא משותף.' : 'קבוצה קטנה לילדים שהורה פותח, קרוב לבית, עם מדריך או מדריכה שהמשפחות בוחרות.',
+      open: 'לפתוח ב־Archyy', hint: 'Archyy עוד בבדיקה סגורה ולא נמצא בחנות האפליקציות. אם האפליקציה כבר אצלכם, הכפתור פותח בה את ההזמנה.', none: 'בקישור הזה חסרה ההזמנה. אפשר לבקש ממי שהזמין אתכם לשלוח אותה שוב.', privacy: 'פרטיות', terms: 'תנאים'
+    } : {
+      title: family ? 'A family you know invited you' : 'You are invited to a Circle', lede: family ? 'On Archyy, families start small groups for their children, close to home. Once you are connected you see the private activities each of you shares with the other. Nothing else is shared.' : 'A small group for children that a parent starts, close to home, with an instructor the families choose.',
+      open: 'Open in Archyy', hint: "Archyy is in a closed test and not in the App Store yet. If you have the app, the button opens the invitation in it.", none: 'This link is missing its invitation. Ask whoever invited you to send it again.', privacy: 'Privacy', terms: 'Terms'
+    };
+    document.documentElement.lang = he ? 'he' : 'en'; document.documentElement.dir = he ? 'rtl' : 'ltr'; document.title = T.title + ' · Archyy'; q('title').textContent = T.title; q('open').textContent = T.open; q('hint').textContent = T.hint; q('privacy').textContent = T.privacy; q('terms').textContent = T.terms; if (he) { q('privacy').href = '/privacy-he.html'; q('terms').href = '/terms-he.html'; }
+    if (!family && !code) { q('lede').textContent = T.none; q('open').hidden = true; q('hint').hidden = true; return; }
+    q('lede').textContent = T.lede; q('open').href = family ? 'kinder://circle#' + h : 'kinder://circle?code=' + encodeURIComponent(code);
+  })();
+</script>
+</body>
+</html>

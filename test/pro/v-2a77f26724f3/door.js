@@ -35,6 +35,9 @@ export function hush() { if (channel) supabase.removeChannel(channel); channel =
 /** The private address of the instructor's own calendar (supabase/functions/circles-calendar); whoever has it can read it, so it is shown once. */
 export const feed = (key) => `${URL_.replace("https:", "webcal:")}/functions/v1/circles-calendar/${key}.ics`;
 
+/** A picture of an activity that was drawn after this page was published. */
+export const art = (key, version) => `${URL_}/storage/v1/object/public/circles-art/${key}/v${version}.png`;
+
 /** The instructor's own photograph, made small before it leaves the device, without the place and time a camera writes into it. */
 export async function sendPhoto(blob, who) {
   const path = `${who}/${crypto.randomUUID().replaceAll("-", "")}.jpg`, { error } = await supabase.storage.from("circles-pro").upload(path, blob, { contentType: "image/jpeg", cacheControl: "31536000" }); if (error) throw error;
