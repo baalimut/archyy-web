@@ -22,7 +22,7 @@ async function act(name, args = {}) {
   await refresh(); return r;
 }
 async function refresh() {
-  try { state.home = await door.call("pro_home"); state.wrong = null; } catch (e) { if (e.code === "signed_out") { state.signed = false; state.home = null; } state.wrong = e; }
+  try { state.home = await door.call("pro_home"); state.wrong = null; } catch (e) { if (e.code === "signed_out") state.signed = false; if (e.code === "signed_out" || e.code === "pro_closed") state.home = null; state.wrong = e; }
   state.changes++; draw();
 }
 let soon; const news = () => { clearTimeout(soon); soon = setTimeout(refresh, 300); };
@@ -86,6 +86,7 @@ function Landing({ k }) {
   if (over) return html`<${Page}><div class="card"><h2>${t("Done", "נרשם")}</h2><p>${t("You won't get invitations like this again.", "לא נשלח לך עוד הזמנות כאלה.")}</p></div><//>`;
   if (e) return html`<${Page}><${Wrong} e=${e} /><//>`; if (!x) return html`<${Page}><${Wait} /><//>`;
   if (x.state === "unknown" || x.state === "over") return html`<${Page}><div class="card"><h2>${t("This invitation isn't open any more", "ההזמנה הזאת כבר לא פעילה")}</h2><p>${t("If you have been here before, sign in: whatever waits for you is there.", "אם כבר הייתם כאן, אפשר להיכנס: מה שמחכה לכם נמצא שם.")}</p><button class="btn" onClick=${() => go("/")}>${t("Sign in", "כניסה")}</button></div><//>`;
+  if (x.state === "used") return html`<${Page}><div class="card"><h2>${t("This personal link has been used", "הקישור האישי הזה כבר שימש לכניסה")}</h2><p>${t("It leads only whoever used it to their page. That is you? Sign in, and it opens.", "הוא פותח את העמוד רק למי שנכנס איתו. אם זה היה אצלך, נכנסים לחשבון והעמוד נפתח.")}</p><${Do} go=${open}>${state.signed ? t("Continue", "להמשיך") : t("Sign in", "כניסה")}<//></div><//>`;
   return html`<${Page}><div class="card">${x.made_up && html`<${Test} />`}<${Art} k=${x.circle?.key} />
     ${l ? html`<${Letter} l=${l} />` : html`<p>${t(`Hi ${said(x, "name")}! Small groups of children near you are looking for somebody to teach them.`, `היי ${own(said(x, "name"))}! קבוצות קטנות של ילדים באזור מחפשות מי שידריך אותן.`)}</p>`}
     <${Do} go=${open}>${x.circle ? t("View Circle", "לצפייה בקבוצה") : t("Continue", "להמשיך")}<//></div>
@@ -140,7 +141,7 @@ function Circle({ id }) {
     <div class="row gap"><${Tag} s=${x.stage} />${first && html`<span class="tag ${x.private ? "wait" : ""}">${x.private ? t("Private · by invitation", "פרטית · בהזמנה בלבד") : t("Open to families nearby", "פתוחה למשפחות באזור")}</span>`}<small>${o.made_up && t("Test", "בדיקה")}</small></div>
     <h1 class="gap">${activity(x)}</h1><p>${t(`${who(x)}, ${parent(o)} from ${whoFrom(o)}`, `${who(x)}, ${parent(o)} מ${whoFrom(o)}`)}${x.considered ? t(", is considering you.", `, ${as(o, "שוקלת", "שוקל", "שוקל/ת")} לבחור בך.`) : ""}</p>
     <div class="card"><${Line} a=${t("Where", "איפה")} b=${own(said(x, "area") === said(x, "town") ? said(x, "town") : `${said(x, "area")}, ${said(x, "town")}`)} /><${Line} a=${t("When", "מתי")} b=${w.slot(terms.schedule)} /><${Line} a=${t("Children", "ילדים")} b=${dots(w.grades(x.grades), t(`${terms.group.min} to ${terms.group.max}`, `${terms.group.min} עד ${terms.group.max}`))} />
-      <${Bar} x=${x.tally} /><small>${progress(x.tally)}${x.tally.invited > 0 ? " · " + t(`${w.families(x.tally.invited)} invited`, `${w.families(x.tally.invited)} ${x.tally.invited === 1 ? "הוזמנה" : "הוזמנו"}`) : ""}${x.enroll_by ? t(` · open until ${w.date(x.enroll_by)}`, ` · ההרשמה עד ${w.date(x.enroll_by)}`) : ""}</small></div>
+      ${x.tally && html`<${Bar} x=${x.tally} /><small>${progress(x.tally)}${x.tally.invited > 0 ? " · " + t(`${w.families(x.tally.invited)} invited`, `${w.families(x.tally.invited)} ${x.tally.invited === 1 ? "הוזמנה" : "הוזמנו"}`) : ""}${x.enroll_by ? t(` · open until ${w.date(x.enroll_by)}`, ` · ההרשמה עד ${w.date(x.enroll_by)}`) : ""}</small>`}</div>
     <${Money} terms=${terms} mine=${!!x.offer} />
     <${Due} x=${x} />${["new", "sent", "over", "papers", "filling"].includes(x.stage) && html`<${Heard} x=${x} id=${id} />`}
     ${x.stage === "papers" && html`<${Papers} papers=${x.papers} about=${{ invitation: x.invitation }} />`}
