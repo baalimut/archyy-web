@@ -17,6 +17,8 @@ export const signedIn = async () => !!(await supabase.auth.getSession()).data.se
 export const call = async (name, args = {}) => answer(await supabase.rpc("circles_pro_call", { name, args }));
 /** What a personal link says before anybody signs in. Looking uses nothing up. */
 export const look = async (key) => answer(await supabase.rpc("circles_pro_look", { key }));
+/** No more invitations to whoever this link was made for. */
+export const stop = async (key) => answer(await supabase.rpc("circles_pro_stop", { key }));
 
 const phoneOf = (s) => { const d = s.replace(/[^\d+]/g, ""); return d.startsWith("+") ? d : d.startsWith("972") ? "+" + d : "+972" + d.replace(/^0/, ""); };
 /** A code from Archyy's own sign-in, the same as in the app (by WhatsApp, or as a text message). Only for an account that is there: until the release nobody new signs up here. */

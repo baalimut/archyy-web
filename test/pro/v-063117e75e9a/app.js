@@ -77,33 +77,20 @@ const Tabs = ({ on }) => { const n = state.home?.unread ?? 0; return html`<nav c
 const Page = ({ back, tab, children, foot }) => { const box = useRef(); useEffect(() => { if (box.current) box.current.scrollTop = 0; }, [state.path]); return html`<${Top} back=${back} /><section class="page" ref=${box}>${children}</section>${foot}${tab && html`<${Tabs} on=${tab} />`}`; };
 
 // ------------------------------------------------------------------------------------------------------------------ the first visit: a personal link, and signing in
-/** The invitation in the words the family was shown, bound to the facts of this Circle. Nothing in it names a child. */
-function Invitation({ name, x }) {
-  const o = x.organizer, a = x.tally, mine = x.own_children ?? 0, others = a.in - mine, kind = x.private;
-  if (w.hebrew()) {
-    const own_ = mine === 1 ? as(o, "הילד/ה שלה כבר בפנים", "הילד/ה שלו כבר בפנים", "ילד/ה מהמשפחה כבר בפנים") : `${["", "", "שני", "שלושת", "ארבעת"][mine] ?? mine} ${as(o, "ילדיה", "ילדיו", "ילדי המשפחה")} כבר אישרו השתתפות`;
-    return html`<p>היי ${own(name)}!</p>
-      <p>${own(o.name)}, ${parent(o)} מ${whoFrom(o)}, ${as(o, "פתחה", "פתח", "פתח/ה")} ב${town(x)} קבוצת ${activity(x)} ${kind ? html`<strong>פרטית</strong>` : "פתוחה"} ל${w.children(x.group.max)}. ${own_}${others > 0 ? `, ועוד ${w.children(others)}` : ""}. ${kind ? (a.invited > 0 ? `${w.families(a.invited)} ${a.invited === 1 ? "הוזמנה ועדיין לא אישרה" : "הוזמנו ועדיין לא אישרו"}.` : "") : a.left > 0 ? `עוד ${w.places(a.left)} ${a.left === 1 ? "פתוח" : "פתוחים"} למשפחות מהאזור.` : ""}</p>
-      <p>${x.considered ? `${own(o.name)} ${as(o, "שוקלת", "שוקל", "שוקל/ת")} לבחור בך להדרכת הקבוצה. זה יכול להתאים לך?` : "הקבוצה מחפשת מי שידריך אותה. זה יכול להתאים לך?"}</p>
-      <p><b>${w.everyDay(x.schedule.weekday)}, ${w.hours(x.schedule.start, x.schedule.minutes)}</b></p>
-      <p>${money(x.teaching)} לחודש לילד. כש${w.allChildren(x.group.max)} יירשמו, דמי ההדרכה יסתכמו ב־${money(x.at_full)} לחודש.</p>`;
-  }
-  const their = as(o, "Her", "His", "The family's");
-  return html`<p>Hi ${name}!</p>
-    <p>${o.name}, ${parent(o)} from ${whoFrom(o)}, has started a ${kind ? html`<strong>private</strong>` : "public"} ${activity(x).toLowerCase()} Circle in ${town(x)} for ${w.children(x.group.max)}. ${their} ${mine === 1 ? "child is" : `${["", "", "two", "three", "four"][mine] ?? mine} children are`} confirmed${others > 0 ? `, and ${w.children(others)} more` : ""}. ${kind ? (a.invited > 0 ? `${w.Capital(w.families(a.invited))} more ${a.invited === 1 ? "has" : "have"} been invited.` : "") : a.left > 0 ? `${w.Capital(w.places(a.left))} more ${a.left === 1 ? "is" : "are"} open to families nearby.` : ""}</p>
-    <p>${x.considered ? `${o.name} is considering you to lead the Circle. Would you be interested?` : "The Circle is looking for somebody to lead it. Would you be interested?"}</p>
-    <p><b>${w.everyDay(x.schedule.weekday)} ${w.hours(x.schedule.start, x.schedule.minutes)}</b></p>
-    <p>${money(x.teaching)} per child per month. ${money(x.at_full)} a month in teaching fees once ${w.allChildren(x.group.max)} enroll.</p>`;
-}
+/** The invitation in the words of the letter that brought somebody here (circles.letter_of): one text for both, bound to the facts of this Circle. `**` stands around what is bold; the hours are the fourth line. */
+const Letter = ({ l }) => l.lines.map((s, n) => html`<p>${n === 3 ? html`<b>${s}</b>` : s.split("**").map((x, i) => i % 2 ? html`<strong>${x}</strong>` : x)}</p>`);
 function Landing({ k }) {
-  const [x, setX] = useState(null), [e, setE] = useState(null); useEffect(() => { door.look(k).then(setX, setE); }, [k]);
+  const [x, setX] = useState(null), [e, setE] = useState(null), [over, setOver] = useState(false), l = x?.letter?.[w.hebrew() ? "he" : "en"]; useEffect(() => { door.look(k).then(setX, setE); }, [k]);
   const open = async () => { keep.set("key", k); if (!state.signed) return go("/enter"); await claim(); };
+  const stop = async () => { if (await askSure({ q: t("No more invitations?", "להפסיק את ההזמנות?"), small: t("Archyy won't invite you to groups again. Groups you teach already go on as they are.", "ארצ׳י לא יזמין אותך יותר לקבוצות. בקבוצות שכבר יש לך שום דבר לא משתנה."), yes: t("Stop", "להפסיק") })) { await door.stop(k); setOver(true); } };
+  if (over) return html`<${Page}><div class="card"><h2>${t("Done", "נרשם")}</h2><p>${t("You won't get invitations like this again.", "לא נשלח לך עוד הזמנות כאלה.")}</p></div><//>`;
   if (e) return html`<${Page}><${Wrong} e=${e} /><//>`; if (!x) return html`<${Page}><${Wait} /><//>`;
   if (x.state === "unknown" || x.state === "over") return html`<${Page}><div class="card"><h2>${t("This invitation isn't open any more", "ההזמנה הזאת כבר לא פעילה")}</h2><p>${t("If you have been here before, sign in: whatever waits for you is there.", "אם כבר הייתם כאן, אפשר להיכנס: מה שמחכה לכם נמצא שם.")}</p><button class="btn" onClick=${() => go("/")}>${t("Sign in", "כניסה")}</button></div><//>`;
   return html`<${Page}><div class="card">${x.made_up && html`<${Test} />`}<${Art} k=${x.circle?.key} />
-    ${x.circle ? html`<${Invitation} name=${said(x, "name")} x=${x.circle} />` : html`<p>${t(`Hi ${said(x, "name")}! Small groups of children near you are looking for somebody to teach them.`, `היי ${own(said(x, "name"))}! קבוצות קטנות של ילדים באזור מחפשות מי שידריך אותן.`)}</p>`}
+    ${l ? html`<${Letter} l=${l} />` : html`<p>${t(`Hi ${said(x, "name")}! Small groups of children near you are looking for somebody to teach them.`, `היי ${own(said(x, "name"))}! קבוצות קטנות של ילדים באזור מחפשות מי שידריך אותן.`)}</p>`}
     <${Do} go=${open}>${x.circle ? t("View Circle", "לצפייה בקבוצה") : t("Continue", "להמשיך")}<//></div>
-    <small class="center">${t("Archyy connects families with instructors for small groups that parents start.", "ארצ׳י מחבר בין משפחות למדריכים, לקבוצות קטנות שהורים פותחים.")}</small><//>`;
+    <small class="center">${t("Archyy connects families with instructors for small groups that parents start.", "ארצ׳י מחבר בין משפחות למדריכים, לקבוצות קטנות שהורים פותחים.")}</small>
+    <${Do} cls="link center" go=${stop}>${t("No more invitations like this", "לא לקבל הזמנות כאלה")}<//><//>`;
 }
 /** The link's record becomes this account's, and the page it was about opens. */
 async function claim() {
