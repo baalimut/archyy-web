@@ -32,9 +32,13 @@ export const days = (iso) => he ? (iso === 6 ? "שבתות" : "ימי " + DAYS[i
 export const clock = (minutes) => `${String(Math.floor(minutes / 60) % 24).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
 export const minutesOf = (hhmm) => { const [h, m] = String(hhmm).split(":").map(Number); return h * 60 + m; };
 export const hours = (start, minutes) => own(`${start}\u2060–\u2060${clock(minutesOf(start) + minutes)}`);
-export const slot = (s) => day(s.weekday) + " " + hours(s.start, s.minutes);
+/** Twice a week, both days: "Monday and Thursday 17:00–18:00", or each with its own hour. */
+const both = (s, one, many) => { const o = s.also; if (!(o?.weekday && o.start)) return one(s.weekday) + " " + hours(s.start, s.minutes); return o.start === s.start ? many(s.weekday, o.weekday) + " " + hours(s.start, s.minutes) : [s, o].map((x) => one(x.weekday) + " " + hours(x.start, s.minutes)).join(he ? " ו" : " and "); };
+export const slot = (s) => both(s, day, (a, b) => he ? `ימי ${DAYS[a - 1][1]} ו${DAYS[b - 1][1]}` : `${day(a)} and ${day(b)}`);
+/** "Tuesdays · 16:30–18:00", every week. */
+export const weekly = (s) => { const o = s.also; return o?.weekday ? (o.start === s.start ? (he ? `ימי ${DAYS[s.weekday - 1][1]} ו${DAYS[o.weekday - 1][1]}` : `${days(s.weekday)} and ${days(o.weekday)}`) + " · " + hours(s.start, s.minutes) : [s, o].map((x) => days(x.weekday) + " · " + hours(x.start, s.minutes)).join(he ? " ו" : " and ")) : days(s.weekday) + " · " + hours(s.start, s.minutes); };
 /** "Tuesday · 16:30–18:00", as it stands above a conversation. */
-export const shortSlot = (s) => (he && s.weekday !== 6 ? DAYS[s.weekday - 1][1] : day(s.weekday)) + " · " + hours(s.start, s.minutes);
+export const shortSlot = (s) => [s, ...(s.also?.weekday ? [s.also] : [])].map((x) => he && x.weekday !== 6 ? DAYS[x.weekday - 1][1] : day(x.weekday)).join(", ") + " · " + hours(s.start, s.minutes);
 
 const zone = "Asia/Jerusalem";
 const fmt = (o) => new Intl.DateTimeFormat(he ? "he-IL" : "en-GB", { timeZone: zone, ...o });
