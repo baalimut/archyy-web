@@ -20,10 +20,13 @@ export const look = async (key) => answer(await supabase.rpc("circles_pro_look",
 /** No more invitations to whoever this link was made for. */
 export const stop = async (key) => answer(await supabase.rpc("circles_pro_stop", { key }));
 
-const phoneOf = (s) => { const d = s.replace(/[^\d+]/g, ""); return d.startsWith("+") ? d : d.startsWith("972") ? "+" + d : "+972" + d.replace(/^0/, ""); };
-/** A code from Archyy's own sign-in, the same as in the app (by WhatsApp, or as a text message). Only for an account that is there: until the release nobody new signs up here. */
-export async function sendCode(phone, he) { const { error } = await supabase.auth.signInWithOtp({ phone: phoneOf(phone), options: { shouldCreateUser: false, data: { locale: he ? "he-IL" : "en" } } }); if (error) throw error; }
-export async function enterCode(phone, token) { const { error } = await supabase.auth.verifyOtp({ phone: phoneOf(phone), token: token.replace(/\D/g, ""), type: "sms" }); if (error) throw error; }
+/** Signing in goes through Archyy's own function (supabase/functions/circles-enter): `to` is the link's key, or a number that was typed in. The page learns the last figures of where a code went, and gets the session once the code is right. */
+async function enter(body) {
+  let r; try { r = await fetch(`${URL_}/functions/v1/circles-enter`, { method: "POST", headers: { "Content-Type": "application/json", apikey: KEY }, body: JSON.stringify(body) }); } catch { throw Object.assign(new Error("lost"), { lost: true }); }
+  const x = await r.json().catch(() => ({ no: "try_again" })); if (!x.ok) throw new Refusal({ no: x.no ?? "try_again" }); return x.ok;
+}
+export const who = (key) => enter({ act: "who", key }), sendCode = (to, more = {}) => enter({ act: "send", ...to, ...more }), cameBy = (attempt) => enter({ act: "status", attempt }), bySms = (attempt) => enter({ act: "sms", attempt });
+export async function enterCode(to, code, attempt) { const { session } = await enter({ act: "try", ...to, code, ...(attempt ? { attempt } : {}) }), { error } = await supabase.auth.setSession(session); if (error) throw error; }
 export const signOut = () => supabase.auth.signOut({ scope: "local" });
 
 /** A word on this person's own channel says that something is new, and where; the page reads it through the door. */

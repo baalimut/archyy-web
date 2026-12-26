@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-ca1M9/Vlfm+331BL21yopupaphLxY7g8N2zgbHpc8t4='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-qDGp1OwLPM9KwltfTPsuUmkJ1G+lptmO4F4x/+NRjEQ='; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">
 <title>Archyy</title>
 <meta property="og:type" content="website"><meta property="og:site_name" content="Archyy">
@@ -29,16 +29,16 @@
   <footer><a id="privacy" href="/privacy.html"></a> · <a id="terms" href="/terms.html"></a> · info@archyy.com</footer>
 </main>
 <script>
-  // An invitation from the Archyy app: a family that would like to be connected (#family=<key>), or a Circle (?code=…). The key stands after the #, so no server is
+  // An invitation from the Archyy app: a family that would like to be connected (#family=<key>), one private activity (?to=circle#family=<key>), or a Circle (?code=…). The key stands after the #, so no server is
   // told it; this page keeps it nowhere and only hands it to the app when the button is tapped.
   (function () {
     var q = function (id) { return document.getElementById(id); }, p = new URLSearchParams(location.search), h = location.hash.slice(1);
-    var he = p.get('lang') ? p.get('lang') === 'he' : !/^en\b/i.test(navigator.language || ''), family = /^family=[a-f0-9]{64}$/.test(h), code = /^[A-Za-z0-9]{6,40}$/.test(p.get('code') || '') ? p.get('code') : null;
+    var he = p.get('lang') ? p.get('lang') === 'he' : !/^en\b/i.test(navigator.language || ''), family = /^family=[a-f0-9]{64}$/.test(h), one = family && p.get('to') === 'circle', code = /^[A-Za-z0-9]{6,40}$/.test(p.get('code') || '') ? p.get('code') : null;
     var T = he ? {
-      title: family ? 'משפחה שאתם מכירים הזמינה אתכם' : 'הוזמנתם ל־Circle', lede: family ? 'ב־Archyy משפחות פותחות יחד קבוצות קטנות לילדים, קרוב לבית. אחרי שתתחברו תראו את הפעילויות הפרטיות שכל אחד מכם משתף עם השני. שום דבר אחר לא משותף.' : 'קבוצה קטנה לילדים שהורה פותח, קרוב לבית, עם מדריך או מדריכה שהמשפחות בוחרות.',
+      title: one ? 'הזמנה לפעילות פרטית' : family ? 'משפחה שאתם מכירים הזמינה אתכם' : 'הוזמנתם ל־Circle', lede: one ? 'משפחה שאתם מכירים פותחת קבוצה קטנה לילדים, קרוב לבית, ומזמינה אתכם. פותחים את ההזמנה באפליקציה כדי לראות מה, איפה ומתי. שום דבר לא נקבע לפני שתאשרו.' : family ? 'ב־Archyy משפחות פותחות יחד קבוצות קטנות לילדים, קרוב לבית. אחרי שתתחברו תראו את הפעילויות הפרטיות שכל אחד מכם משתף עם השני. שום דבר אחר לא משותף.' : 'קבוצה קטנה לילדים שהורה פותח, קרוב לבית, עם מדריך או מדריכה שהמשפחות בוחרות.',
       open: 'לפתוח ב־Archyy', hint: 'Archyy עוד בבדיקה סגורה ולא נמצא בחנות האפליקציות. אם האפליקציה כבר אצלכם, הכפתור פותח בה את ההזמנה.', none: 'בקישור הזה חסרה ההזמנה. אפשר לבקש ממי שהזמין אתכם לשלוח אותה שוב.', privacy: 'פרטיות', terms: 'תנאים'
     } : {
-      title: family ? 'A family you know invited you' : 'You are invited to a Circle', lede: family ? 'On Archyy, families start small groups for their children, close to home. Once you are connected you see the private activities each of you shares with the other. Nothing else is shared.' : 'A small group for children that a parent starts, close to home, with an instructor the families choose.',
+      title: one ? 'An invitation to a private activity' : family ? 'A family you know invited you' : 'You are invited to a Circle', lede: one ? 'A family you know is starting a small group for children, close to home, and invites you. Open the invitation in the app to see what, where and when. Nothing is booked before you say yes.' : family ? 'On Archyy, families start small groups for their children, close to home. Once you are connected you see the private activities each of you shares with the other. Nothing else is shared.' : 'A small group for children that a parent starts, close to home, with an instructor the families choose.',
       open: 'Open in Archyy', hint: "Archyy is in a closed test and not in the App Store yet. If you have the app, the button opens the invitation in it.", none: 'This link is missing its invitation. Ask whoever invited you to send it again.', privacy: 'Privacy', terms: 'Terms'
     };
     document.documentElement.lang = he ? 'he' : 'en'; document.documentElement.dir = he ? 'rtl' : 'ltr'; document.title = T.title + ' · Archyy'; q('title').textContent = T.title; q('open').textContent = T.open; q('hint').textContent = T.hint; q('privacy').textContent = T.privacy; q('terms').textContent = T.terms; if (he) { q('privacy').href = '/privacy-he.html'; q('terms').href = '/terms-he.html'; }

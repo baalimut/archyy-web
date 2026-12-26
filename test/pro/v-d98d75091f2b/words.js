@@ -1,9 +1,11 @@
 // circles/pro/words.js — Archyy Pro: words, days and sums, in Hebrew first and in English. What a person wrote stays in the language they wrote it in.
 
 const kept = (() => { try { return localStorage.getItem("archyy.pro.language"); } catch { return null; } })();
-let he = kept !== "en";
+let he = kept !== "en", told = kept != null;
+/** Nobody has chosen a language on this device yet: then the one kept with the account counts. */
+export const untold = () => !told;
 export const hebrew = () => he;
-export function speak(on) { he = on; try { localStorage.setItem("archyy.pro.language", on ? "he" : "en"); } catch { /* a private window */ } show(); }
+export function speak(on) { he = on; told = true; try { localStorage.setItem("archyy.pro.language", on ? "he" : "en"); } catch { /* a private window */ } show(); }
 /** The page reads from the side its language does. */
 export function show() { document.documentElement.lang = he ? "he" : "en"; document.documentElement.dir = he ? "rtl" : "ltr"; }
 
@@ -13,7 +15,8 @@ export const t = (en, hebrewWords) => (he ? hebrewWords.replace(/([א-ת])(\u206
 export const own = (s) => (he && s != null ? `\u2068${s}\u2069` : s ?? "");
 /** The rules' own words for something, in this language. */
 export const said = (x, key) => (he && x?.[key + "_he"]) || x?.[key] || "";
-export const dots = (...parts) => parts.flat().filter(Boolean).map(own).join(" · ");
+/** Parts of a line, each in its own direction. A part that is made of such parts already is told the page's direction: a browser doesn't look for it inside of them. */
+export const dots = (...parts) => parts.flat().filter(Boolean).map((p) => String(p).includes("\u2068") ? (he ? "\u2067" : "\u2066") + p + "\u2069" : own(p)).join(" · ");
 export const list = (names) => names.length < 2 ? names.join("") : he ? names.slice(0, -1).map(own).join(", ") + " ו" + own(names.at(-1)) : names.slice(0, -1).join(", ") + " and " + names.at(-1);
 
 export const money = (agorot) => { const n = (agorot / 100).toLocaleString("en-US", { minimumFractionDigits: agorot % 100 ? 2 : 0, maximumFractionDigits: 2 }); return he ? `\u2067${n}\u00a0₪\u2069` : "₪" + n; };
@@ -24,10 +27,14 @@ export const day = (iso) => he ? (iso === 6 ? "שבת" : "יום " + DAYS[iso - 
 export const dayLetter = (iso) => he ? ["ב׳", "ג׳", "ד׳", "ה׳", "ו׳", "ש׳", "א׳"][iso - 1] : DAYS[iso - 1][0].slice(0, 2);
 /** "On Tuesdays" */
 export const everyDay = (iso) => he ? (iso === 6 ? "בשבתות" : "בימי " + DAYS[iso - 1][1]) : DAYS[iso - 1][0] + "s";
+/** "Tuesdays", for a day that comes back every week */
+export const days = (iso) => he ? (iso === 6 ? "שבתות" : "ימי " + DAYS[iso - 1][1]) : DAYS[iso - 1][0] + "s";
 export const clock = (minutes) => `${String(Math.floor(minutes / 60) % 24).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
 export const minutesOf = (hhmm) => { const [h, m] = String(hhmm).split(":").map(Number); return h * 60 + m; };
-export const hours = (start, minutes) => own(`${start}–${clock(minutesOf(start) + minutes)}`);
+export const hours = (start, minutes) => own(`${start}\u2060–\u2060${clock(minutesOf(start) + minutes)}`);
 export const slot = (s) => day(s.weekday) + " " + hours(s.start, s.minutes);
+/** "Tuesday · 16:30–18:00", as it stands above a conversation. */
+export const shortSlot = (s) => (he && s.weekday !== 6 ? DAYS[s.weekday - 1][1] : day(s.weekday)) + " · " + hours(s.start, s.minutes);
 
 const zone = "Asia/Jerusalem";
 const fmt = (o) => new Intl.DateTimeFormat(he ? "he-IL" : "en-GB", { timeZone: zone, ...o });
@@ -37,6 +44,8 @@ export const dayMonth = (d) => fmt({ day: "numeric", month: "short" }).format(ne
 export const monthYear = (d) => fmt({ month: "long", year: "numeric" }).format(new Date(d));
 export const hour = (d) => new Intl.DateTimeFormat("en-GB", { timeZone: zone, hour: "2-digit", minute: "2-digit" }).format(new Date(d));
 export const moment = (d) => date(d) + ", " + own(hour(d));
+/** Today its hour, this week its day, else its date. */
+export const lately = (d, now = Date.now()) => { const days = (Date.parse(noon(dayOf(now))) - Date.parse(noon(dayOf(d)))) / 86400_000; return days < 1 ? hour(d) : days < 6 ? fmt({ weekday: "short" }).format(new Date(d)) : fmt({ day: "numeric", month: "numeric" }).format(new Date(d)); };
 /** The day it is in Israel, as YYYY-MM-DD. */
 export const dayOf = (d) => new Intl.DateTimeFormat("en-CA", { timeZone: zone }).format(new Date(d));
 export const shift = (ymd, n) => { const d = new Date(ymd + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };

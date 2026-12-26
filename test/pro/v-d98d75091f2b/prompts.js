@@ -13,7 +13,7 @@ const G = {
   animals: ["animals", "dog-training"],
 };
 const E = {                                                     // [the first lesson, over the month, how they teach]
-  making: [["Every child builds something small and takes it home.", "כל ילד בונה משהו קטן ולוקח אותו הביתה."], ["By the fourth lesson each child finishes a project of their own.", "עד השיעור הרביעי כל ילד מסיים פרויקט משלו."], ["I show one step, everybody does it, then the next.", "אני מדגים/ה שלב אחד, כולם עושים, ואז השלב הבא."]],
+  making: [["Every child builds something small and takes it home.", "כל ילד בונה משהו קטן ולוקח אותו הביתה."], ["By the fourth lesson each child finishes a project of their own.", "עד השיעור הרביעי כל ילד מסיים פרויקט משלו."], ["I show one step, everybody does it, then the next.", "קודם הדגמה של שלב אחד, כולם עושים, ואז השלב הבא."]],
   ride: [["Braking and balance on a closed course, one child at a time.", "בלימה ושיווי משקל במסלול סגור, ילד אחרי ילד."], ["A short route together at the end of the month.", "בסוף החודש יוצאים יחד למסלול קצר."], ["Two ways around every obstacle, so nobody is pushed.", "לכל מכשול שתי דרכים, ואף אחד לא נלחץ."]],
   water: [["Safety first: what each child can do in the water.", "קודם בטיחות: מה כל ילד יודע לעשות במים."], ["One skill a week, and a longer stretch at the end.", "מיומנות אחת בשבוע, ובסוף קטע ארוך יותר."], ["Small steps, always within reach of me.", "צעדים קטנים, תמיד קרוב אליי."]],
   fight: [["Falling safely, then a first technique in pairs.", "נפילה בטוחה, ואז תרגיל ראשון בזוגות."], ["Three basic techniques and the rules of respect.", "שלוש טכניקות בסיס וכללי הכבוד."], ["Short drills, a lot of games, nobody sits out.", "תרגילים קצרים, הרבה משחק, ואף אחד לא יושב בצד."]],
