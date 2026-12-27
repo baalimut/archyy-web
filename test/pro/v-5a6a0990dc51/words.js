@@ -1,4 +1,5 @@
 // circles/pro/words.js — Archyy Pro: words, days and sums, in Hebrew first and in English. What a person wrote stays in the language they wrote it in.
+import { ofOne } from "./lesson.js";
 
 const kept = (() => { try { return localStorage.getItem("archyy.pro.language"); } catch { return null; } })();
 let he = kept !== "en", told = kept != null;
@@ -9,8 +10,11 @@ export function speak(on) { he = on; told = true; try { localStorage.setItem("ar
 /** The page reads from the side its language does. */
 export function show() { document.documentElement.lang = he ? "he" : "en"; document.documentElement.dir = he ? "rtl" : "ltr"; }
 
+/** A page about a private lesson speaks of one family: every page says so for itself before its first word, and the others say that they aren't one. */
+let one = false; export const about = (family) => { one = !!family; };
 /** In Hebrew a letter in front of a name in Latin letters takes a hyphen: "ל־Dana". */
-export const t = (en, hebrewWords) => (he ? hebrewWords.replace(/([א-ת])(\u2068?[A-Za-z])/g, "$1־$2") : en);
+export const t = (en, hebrewWords) => { const s = he ? hebrewWords : en; return hyphen(one ? ofOne(s, he) : s); };
+const hyphen = (s) => (he ? s.replace(/([א-ת])(\u2068?[A-Za-z])/g, "$1־$2") : s);
 /** A name or an hour keeps its own direction inside a line of the other. */
 export const own = (s) => (he && s != null ? `\u2068${s}\u2069` : s ?? "");
 /** The rules' own words for something, in this language. */
@@ -38,7 +42,7 @@ export const slot = (s) => both(s, day, (a, b) => he ? `ימי ${DAYS[a - 1][1]}
 /** "Tuesdays · 16:30–18:00", every week. */
 export const weekly = (s) => { const o = s.also; return o?.weekday ? (o.start === s.start ? (he ? `ימי ${DAYS[s.weekday - 1][1]} ו${DAYS[o.weekday - 1][1]}` : `${days(s.weekday)} and ${days(o.weekday)}`) + " · " + hours(s.start, s.minutes) : [s, o].map((x) => days(x.weekday) + " · " + hours(x.start, s.minutes)).join(he ? " ו" : " and ")) : days(s.weekday) + " · " + hours(s.start, s.minutes); };
 /** "Tuesday · 16:30–18:00", as it stands above a conversation. */
-export const shortSlot = (s) => [s, ...(s.also?.weekday ? [s.also] : [])].map((x) => he && x.weekday !== 6 ? DAYS[x.weekday - 1][1] : day(x.weekday)).join(", ") + " · " + hours(s.start, s.minutes);
+export const shortSlot = (s) => !s?.weekday ? "" : [s, ...(s.also?.weekday ? [s.also] : [])].map((x) => he && x.weekday !== 6 ? DAYS[x.weekday - 1][1] : day(x.weekday)).join(", ") + " · " + hours(s.start, s.minutes);
 
 const zone = "Asia/Jerusalem";
 const fmt = (o) => new Intl.DateTimeFormat(he ? "he-IL" : "en-GB", { timeZone: zone, ...o });
