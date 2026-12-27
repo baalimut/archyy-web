@@ -17,7 +17,7 @@ export const own = (s) => (he && s != null ? `\u2068${s}\u2069` : s ?? "");
 export const said = (x, key) => (he && x?.[key + "_he"]) || x?.[key] || "";
 /** Parts of a line, each in its own direction. A part that is made of such parts already is told the page's direction: a browser doesn't look for it inside of them. */
 export const dots = (...parts) => parts.flat().filter(Boolean).map((p) => String(p).includes("\u2068") ? (he ? "\u2067" : "\u2066") + p + "\u2069" : own(p)).join(" · ");
-export const list = (names) => names.length < 2 ? names.join("") : he ? names.slice(0, -1).map(own).join(", ") + " ו" + own(names.at(-1)) : names.slice(0, -1).join(", ") + " and " + names.at(-1);
+export const list = (names) => names.length < 2 ? names.join("") : he ? names.slice(0, -1).map(own).join(", ") + (/^[A-Za-z]/.test(names.at(-1)) ? " ו־" : " ו") + own(names.at(-1)) : names.slice(0, -1).join(", ") + " and " + names.at(-1);
 
 export const money = (agorot) => { const n = (agorot / 100).toLocaleString("en-US", { minimumFractionDigits: agorot % 100 ? 2 : 0, maximumFractionDigits: 2 }); return he ? `\u2067${n}\u00a0₪\u2069` : "₪" + n; };
 
@@ -75,4 +75,4 @@ export const places = (n) => he ? (n === 1 ? "מקום אחד" : `${MASCULINE[n]
 /** "all six children" */
 export const allChildren = (n) => he ? `כל ${n === 2 ? "שני" : ["", "", "", "שלושת", "ארבעת", "חמשת", "ששת", "שבעת", "שמונת", "תשעת", "עשרת"][n] ?? n} הילדים` : `all ${WORDS[n] ?? n}`;
 export const Capital = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-export const daysLong = (n) => he ? (n === 1 ? "יום אחד" : n === 2 ? "יומיים" : `${n} ימים`) : n === 1 ? "1 day" : `${n} days`;
+export const daysLong = (n) => he ? (n === 1 ? "יום אחד" : n === 2 ? "יומיים" : n > 10 ? `${n} יום` : `${n} ימים`) : n === 1 ? "1 day" : `${n} days`;
