@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Your Grok Bot and info@archyy.com</title>
+<style>
+  :root { color-scheme: light; --ink: #2b1a20; --quiet: #6b5860; --wine: #812440; --card: #fff; --line: #eadfce; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fffaf3; color: var(--ink); font: 17px/1.5 -apple-system, "Segoe UI", Roboto, Arial, sans-serif; -webkit-text-size-adjust: 100%; }
+  main { max-width: 560px; margin: 0 auto; padding: 36px 20px 56px; }
+  h1 { font: 700 27px/1.2 Georgia, "Times New Roman", serif; margin: 0 0 10px; text-wrap: balance; }
+  h2 { font-size: 18px; margin: 0 0 4px; }
+  p { margin: 0 0 12px; } .quiet { color: var(--quiet); font-size: 15px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; margin: 14px 0; }
+  button { appearance: none; border: 0; border-radius: 14px; background: var(--wine); color: #fff; font: 600 17px/1 inherit; font-family: inherit; min-height: 50px; padding: 0 20px; width: 100%; cursor: pointer; }
+  button:disabled { background: #a8697e; } button.done { background: #2f6b4a; } button:focus-visible, summary:focus-visible { outline: 3px solid #c5385c; outline-offset: 3px; }
+  .box { background: #f5ecdf; border-radius: 12px; padding: 12px 14px; margin: 10px 0 12px; font-size: 15px; overflow-wrap: anywhere; }
+  .key { letter-spacing: 3px; } details { margin-top: 18px; } summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+  dl { margin: 4px 0 0; } dt { color: var(--quiet); font-size: 14px; margin-top: 10px; } dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Your Grok Bot and info@archyy.com</h1>
+  <p>Grok will read what arrives at info@archyy.com from today on, and write and answer from it. At most 30 emails a day. Nothing else of Archyy’s is open to it.</p>
+
+  <section id="start"><p class="quiet">Do this on the phone or computer where you talk to Grok.</p><button id="make">Start</button></section>
+  <section id="over" hidden role="alert"><h2>This link has been used, or it’s over</h2><p style="margin:0">Ask Claude for a new one.</p></section>
+  <section id="again" hidden role="alert"><h2>No answer</h2><p style="margin:0">Check your connection and press Start again.</p></section>
+
+  <div id="steps" hidden>
+    <section><h2>1. Paste this into your chat with Grok</h2><div class="box" id="ask"></div><button data-copy="ask">Copy the message</button></section>
+    <section><h2>2. When Grok asks for the key, paste this</h2><div class="box key" aria-label="The key, hidden">••••••••••••••••</div><button data-copy="key">Copy the key</button><p class="quiet" style="margin:10px 0 0">It’s shown only here. Put it only where Grok asks for it.</p></section>
+    <section><h2>3. Try it</h2><div class="box" id="try"></div><button data-copy="try">Copy the test</button></section>
+    <details><summary>If Grok doesn’t ask for the key</summary>
+      <p class="quiet">In Grok Bot open Settings, then Plugins, then Add Custom MCP, fill in these four and save.</p>
+      <section><dl><dt>Name</dt><dd id="name"></dd><dt>URL</dt><dd id="url"></dd><dt>Header name</dt><dd id="header"></dd><dt>Header value</dt><dd class="key">••••••••••••</dd></dl><p></p>
+        <button data-copy="url" style="margin-bottom:10px">Copy the URL</button><button data-copy="header" style="margin-bottom:10px">Copy the header name</button><button data-copy="key">Copy the header value</button></section>
+    </details>
+  </div>
+  <p class="quiet" id="stop" hidden style="margin-top:18px">To end Grok’s access, tell Claude.</p>
+</main>
+<script>
+(() => {
+  const URL_ = "https://fbcvyzsaahxngyermqfh.supabase.co/functions/v1/office-mail", $ = (id) => document.getElementById(id), show = (id, on = true) => { $(id).hidden = !on; };
+  const link = (location.hash.match(/[0-9a-f]{64}/) || [""])[0], place = "archyy-mail:" + link.slice(0, 12);
+  const words = { name: "Archyy mail", url: URL_, header: "x-api-key", key: "",
+    ask: `Add this custom MCP server to my account and use it for Archyy's email. Name: Archyy mail. URL: ${URL_} It needs one header, x-api-key. Ask me for its value in a secure card: I have it ready.`,
+    try: "With Archyy mail, send an email to info@archyy.com with the subject “Hello from Grok”. Then look whether it has arrived there and tell me." };
+  const kept = () => { try { return sessionStorage.getItem(place) || ""; } catch { return ""; } }, keep = (k) => { try { sessionStorage.setItem(place, k); } catch { /* only this page has it then */ } };
+  const open = (key) => { words.key = key; for (const id of ["ask", "try", "name", "url", "header"]) $(id).textContent = words[id]; show("start", false); show("over", false); show("again", false); show("steps"); show("stop"); };
+  if (!link) { show("start", false); show("over"); } else if (kept()) open(kept());
+  $("make").onclick = async () => {
+    const b = $("make"); b.disabled = true; b.textContent = "One moment…"; show("again", false);
+    try {
+      const r = await fetch(URL_ + "/key", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ link }) }), j = await r.json().catch(() => ({}));
+      if (j.key) { keep(j.key); open(j.key); $("steps").querySelector("button").focus({ preventScroll: true }); return; } if (r.status === 403) { show("start", false); show("over"); return; } show("again");
+    } catch { show("again"); } b.disabled = false; b.textContent = "Start";
+  };
+  for (const b of document.querySelectorAll("[data-copy]")) { const was = b.textContent; b.onclick = async () => {
+    const text = words[b.dataset.copy]; try { await navigator.clipboard.writeText(text); } catch { const t = document.createElement("textarea"); t.value = text; t.style.position = "fixed"; t.style.opacity = "0"; document.body.append(t); t.select(); document.execCommand("copy"); t.remove(); }
+    b.textContent = "Copied"; b.classList.add("done"); setTimeout(() => { b.textContent = was; b.classList.remove("done"); }, 2500); }; }
+})();
+</script>
+</body>
+</html>
