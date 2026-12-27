@@ -206,15 +206,18 @@ function Enter() {
 }
 /** Signed in as somebody else than the link was made for: nothing of it is shown, and the right number is one step away. */
 function Refused() {
-  const k = keep.get("key"), other = async () => { door.hush(); drafts.clear(); await door.signOut(); set({ signed: false, home: null, wrong: null, refused: null }); go(k ? "i=" + k : "/enter", true); };
-  return html`<${Page}><div class="card"><h2>${k ? t("This link is for someone else", "הקישור הזה לא מיועד לחשבון הזה") : t("This link isn't open any more", "הקישור הזה כבר לא פעיל")}</h2><p>${state.refused ? refusal(state.refused) : ""}</p>${k && html`<${Do} go=${other}>${t("Sign in with the number it was sent to", "להיכנס עם המספר שאליו נשלח")}<//>`}<button class="btn quiet" onClick=${() => { keep.set("key", null); set({ refused: null }); go("/", true); }}>${t("Go to my page", "לעמוד שלי")}</button></div><//>`;
+  // they have a page of their own already, and this letter was for somebody else: they say so, and stay who they are
+  const k = keep.get("key"), mine = k && state.refused?.code === "own_page", not = async () => { await act("pro_not_me", { key: k }); keep.set("key", null); set({ refused: null }); go("/thanks", true); }, other = async () => { door.hush(); drafts.clear(); await door.signOut(); set({ signed: false, home: null, wrong: null, refused: null }); go(k ? "i=" + k : "/enter", true); };
+  return html`<${Page}><div class="card"><h2>${mine ? t("This request is for someone else", "הפנייה הזאת מיועדת למישהו אחר") : k ? t("This link is for someone else", "הקישור הזה לא מיועד לחשבון הזה") : t("This link isn't open any more", "הקישור הזה כבר לא פעיל")}</h2><p>${state.refused ? refusal(state.refused) : ""}</p>${mine ? html`<${Do} go=${not}>${t("That isn't me", "זה לא אני")}<//>` : k && html`<${Do} go=${other}>${t("Sign in with the number it was sent to", "להיכנס עם המספר שאליו נשלח")}<//>`}<button class="btn quiet" onClick=${() => { keep.set("key", null); set({ refused: null }); go("/", true); }}>${t("Go to my page", "לעמוד שלי")}</button></div><//>`;
 }
 const leave = async () => { door.hush(); drafts.clear(); await door.signOut(); set({ signed: false, home: null, wrong: null }); go("/enter", true); };
 /** A letter that was meant for somebody else, said by whoever got it: as long as they have agreed to nothing and offered nothing under that name. */
-const Stranger = () => { const me = state.home?.me; if (!me?.unsure) return null; const name = own(said(me, "name")), tap = async () => { if (!(await askSure({ q: t(`Not ${name}?`, `הפנייה לא מיועדת לך?`), small: t(`We'll take this phone number or email off ${name}'s record and won't write to it again. The families aren't told.`, `נסיר את מספר הטלפון או הדוא״ל הזה מהרישום של ${name}, ולא נכתוב לכאן יותר. המשפחות לא מקבלות הודעה.`), yes: t("That isn't me", "זה לא אני") }))) return;
-    try { await act("pro_not_me"); } catch (e) { if (e.code !== "no_profile") return sheet(t("That didn't work", "זה לא עבד"), html`<${Wrong} e=${e} />`); } door.hush(); drafts.clear(); keep.set("key", null); await door.signOut(); set({ signed: false, home: null, wrong: null }); go("/thanks", true); };
+const Stranger = () => { const me = state.home?.me; if (!me?.unsure) return null; const name = own(said(me, "name")), tap = async () => { if (!(await askSure({ q: t(`Not ${name}?`, `הפנייה לא מיועדת לך?`), small: t(`We'll take this phone number or email off ${name}'s record and won't write to you about ${name} again. If you've already answered a family, we'll tell them it wasn't ${name}.`, `נסיר את מספר הטלפון או הדוא״ל הזה מהרישום של ${name}, ולא נכתוב לך יותר בעניין הזה. אם כבר ענית למשפחה, נעדכן אותה שהתשובה לא הייתה של ${name}.`), yes: t("That isn't me", "זה לא אני") }))) return;
+    let r; try { r = await act("pro_not_me"); } catch (e) { if (e.code !== "no_profile") return sheet(t("That didn't work", "זה לא עבד"), html`<${Wrong} e=${e} />`); }
+    if (r?.back) { drafts.clear(); keep.set("key", null); return go("/thanks", true); }      // they came here from a page of their own, and are back on it
+    door.hush(); drafts.clear(); keep.set("key", null); await door.signOut(); set({ signed: false, home: null, wrong: null }); go("/thanks", true); };
   return html`<p class="center gap"><small>${t(`This request is for ${name}.`, `הפנייה הזאת מיועדת ל${name}.`)}</small> <button type="button" class="link" onClick=${tap}>${t("That isn't me", "זה לא אני")}</button></p>`; };
-const Thanks = () => html`<${Page}><div class="card"><h2>${t("Thank you for telling us", "תודה שעדכנת")}</h2><p>${t("We've corrected our record and won't write to you about this again.", "תיקנו את הרישום, ולא נכתוב לך יותר בנושא הזה.")}</p></div><//>`;
+const Thanks = () => html`<${Page}><div class="card"><h2>${t("Thank you for telling us", "תודה שעדכנת")}</h2><p>${t("We've corrected our record and won't write to you about this again.", "תיקנו את הרישום, ולא נכתוב לך יותר בנושא הזה.")}</p>${state.signed && state.home && html`<button class="btn" onClick=${() => go("/", true)}>${t("Go to my page", "לעמוד שלי")}</button>`}</div><//>`;
 
 // ------------------------------------------------------------------------------------------------------------------ requests, and Circles that run
 function Home({ active }) {
@@ -804,7 +807,7 @@ function App() {
   w.about(false); const [, again] = useState(0); draw = () => again((n) => n + 1); useEffect(() => { boot(); }, []);
   const path = state.path.replace(/^#/, "") || "/", [place, asked] = path.split("?"), p = place.split("/").slice(1), key = path.match(/^i=([a-f0-9]{64})$/)?.[1], m = asked?.match(/^m=(\d+)$/)?.[1];
   if (key) return html`<${Landing} k=${key} />`; if (state.signed == null) return html`<${Page}><${Wait} /><//>`; if (p[0] === "refused") return html`<${Refused} />`;
-  if (p[0] === "thanks" && !state.signed) return html`<${Thanks} />`;
+  if (p[0] === "thanks") return html`<${Thanks} />`;
   if (!state.signed) { if (p[0] && p[0] !== "enter") keep.set("to", path); return html`<${Enter} />`; }
   if (!state.home) return state.wrong?.code === "no_profile" ? html`<${NoProfile} />` : html`<${Page}>${state.wrong ? html`<div class="card"><p>${refusal(state.wrong)}</p><button class="btn quiet" onClick=${refresh}>${t("Try again", "לנסות שוב")}</button></div>` : html`<${Wait} />`}<//>`;
   switch (p[0]) {
