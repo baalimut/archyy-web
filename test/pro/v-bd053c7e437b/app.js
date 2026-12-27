@@ -210,6 +210,11 @@ function Refused() {
   return html`<${Page}><div class="card"><h2>${k ? t("This link is for someone else", "הקישור הזה לא מיועד לחשבון הזה") : t("This link isn't open any more", "הקישור הזה כבר לא פעיל")}</h2><p>${state.refused ? refusal(state.refused) : ""}</p>${k && html`<${Do} go=${other}>${t("Sign in with the number it was sent to", "להיכנס עם המספר שאליו נשלח")}<//>`}<button class="btn quiet" onClick=${() => { keep.set("key", null); set({ refused: null }); go("/", true); }}>${t("Go to my page", "לעמוד שלי")}</button></div><//>`;
 }
 const leave = async () => { door.hush(); drafts.clear(); await door.signOut(); set({ signed: false, home: null, wrong: null }); go("/enter", true); };
+/** A letter that was meant for somebody else, said by whoever got it: as long as they have agreed to nothing and offered nothing under that name. */
+const Stranger = () => { const me = state.home?.me; if (!me?.unsure) return null; const name = own(said(me, "name")), tap = async () => { if (!(await askSure({ q: t(`Not ${name}?`, `הפנייה לא מיועדת לך?`), small: t(`We'll take this phone number or email off ${name}'s record and won't write to it again. The families aren't told.`, `נסיר את מספר הטלפון או הדוא״ל הזה מהרישום של ${name}, ולא נכתוב לכאן יותר. המשפחות לא מקבלות הודעה.`), yes: t("That isn't me", "זה לא אני") }))) return;
+    try { await act("pro_not_me"); } catch (e) { if (e.code !== "no_profile") return sheet(t("That didn't work", "זה לא עבד"), html`<${Wrong} e=${e} />`); } door.hush(); drafts.clear(); keep.set("key", null); await door.signOut(); set({ signed: false, home: null, wrong: null }); go("/thanks", true); };
+  return html`<p class="center gap"><small>${t(`This request is for ${name}.`, `הפנייה הזאת מיועדת ל${name}.`)}</small> <button type="button" class="link" onClick=${tap}>${t("That isn't me", "זה לא אני")}</button></p>`; };
+const Thanks = () => html`<${Page}><div class="card"><h2>${t("Thank you for telling us", "תודה שעדכנת")}</h2><p>${t("We've corrected our record and won't write to you about this again.", "תיקנו את הרישום, ולא נכתוב לך יותר בנושא הזה.")}</p></div><//>`;
 
 // ------------------------------------------------------------------------------------------------------------------ requests, and Circles that run
 function Home({ active }) {
@@ -296,7 +301,8 @@ function Circle({ id }) {
         <${Fact} icon="coin" a=${t("You set the price", "המחיר נקבע על ידך")} b=${t("One monthly price per child", "מחיר חודשי אחד לילד")} /></div>
       <small>${t("You make one offer: what they asked for, or one alternative of yours.", "שולחים הצעה אחת: מה שביקשו, או חלופה אחת שלך.")}</small>
       ${x.earlier && html`<div class="box"><b>${t("You made an offer here before", "כבר שלחת כאן הצעה")}</b><small>${t("The families are looking again. Your earlier offer has ended, and its details are filled in for you if you make a new one.", "המשפחות שוב מחפשות. ההצעה הקודמת הסתיימה, והפרטים שלה ימולאו עבורך אם תישלח הצעה חדשה.")}</small></div>`}
-      ${x.expertise && html`<div class="box"><b>${said({ q: x.expertise.asks?.en, q_he: x.expertise.asks?.he }, "q") || t(`Do you teach ${activity(x)} to children?`, `אפשר ללמד ${activity(x)} לילדים?`)}</b><small>${t("The families are looking for exactly this. You answer it in your offer.", "המשפחות מחפשות בדיוק את זה. התשובה שלך היא חלק מההצעה.")}</small></div>`}`}
+      ${x.expertise && html`<div class="box"><b>${said({ q: x.expertise.asks?.en, q_he: x.expertise.asks?.he }, "q") || t(`Do you teach ${activity(x)} to children?`, `אפשר ללמד ${activity(x)} לילדים?`)}</b><small>${t("The families are looking for exactly this. You answer it in your offer.", "המשפחות מחפשות בדיוק את זה. התשובה שלך היא חלק מההצעה.")}</small></div>`}
+      <${Stranger} />`}
     ${!first && open && mine && html`${mine.other_children && html`<h3 class="gap">${t("Your earlier offer", "ההצעה הקודמת שלך")}</h3>`}<${Arrangement} o=${mine} x=${x} bare=${mine.other_children} onMonth=${showMonth} />`}
     ${x.stage === "asking" && x.ready && html`<div class="list"><${Fact} icon="clock" a=${t("First lesson", "שיעור ראשון") + " · " + w.moment(x.ready.starts_at)} b=${own(x.ready.place)} /></div><button type="button" class="link" onClick=${() => takeBack(x)}>${t("Something to correct?", "צריך לתקן משהו?")}</button>`}
     ${x.stage === "papers" && html`<${Papers} papers=${x.papers} about=${{ invitation: x.invitation }} />`}
@@ -798,6 +804,7 @@ function App() {
   w.about(false); const [, again] = useState(0); draw = () => again((n) => n + 1); useEffect(() => { boot(); }, []);
   const path = state.path.replace(/^#/, "") || "/", [place, asked] = path.split("?"), p = place.split("/").slice(1), key = path.match(/^i=([a-f0-9]{64})$/)?.[1], m = asked?.match(/^m=(\d+)$/)?.[1];
   if (key) return html`<${Landing} k=${key} />`; if (state.signed == null) return html`<${Page}><${Wait} /><//>`; if (p[0] === "refused") return html`<${Refused} />`;
+  if (p[0] === "thanks" && !state.signed) return html`<${Thanks} />`;
   if (!state.signed) { if (p[0] && p[0] !== "enter") keep.set("to", path); return html`<${Enter} />`; }
   if (!state.home) return state.wrong?.code === "no_profile" ? html`<${NoProfile} />` : html`<${Page}>${state.wrong ? html`<div class="card"><p>${refusal(state.wrong)}</p><button class="btn quiet" onClick=${refresh}>${t("Try again", "לנסות שוב")}</button></div>` : html`<${Wait} />`}<//>`;
   switch (p[0]) {
