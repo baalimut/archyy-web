@@ -16,7 +16,7 @@ let one = false; export const about = (family) => { one = !!family; };
 export const t = (en, hebrewWords) => { const s = he ? hebrewWords : en; return hyphen(one ? ofOne(s, he) : s); };
 const hyphen = (s) => (he ? s.replace(/([א-ת])(\u2068?[A-Za-z])/g, "$1־$2") : s);
 /** A name or an hour keeps its own direction inside a line of the other. */
-export const own = (s) => (he && s != null ? `\u2068${s}\u2069` : s ?? "");
+export const own = (s) => (s != null && (he || /[\u0590-\u05ff]/.test(s)) ? `\u2068${s}\u2069` : s ?? "");
 /** The rules' own words for something, in this language. */
 export const said = (x, key) => (he && x?.[key + "_he"]) || x?.[key] || "";
 /** Parts of a line, each in its own direction. A part that is made of such parts already is told the page's direction: a browser doesn't look for it inside of them. */
