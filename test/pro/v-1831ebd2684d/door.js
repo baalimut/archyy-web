@@ -17,6 +17,8 @@ export const signedIn = async () => !!(await supabase.auth.getSession()).data.se
 export const call = async (name, args = {}) => answer(await supabase.rpc("circles_pro_call", { name, args }));
 /** What a personal link says before anybody signs in. Looking uses nothing up. */
 export const look = async (key) => answer(await supabase.rpc("circles_pro_look", { key }));
+/** What they say to the request before they have signed in: that it interests them, that another time would, or that it isn't for them. */
+export const say = async (key, said, more = {}) => answer(await supabase.rpc("circles_pro_said", { key, said, more }));
 /** No more invitations to whoever this link was made for. */
 export const stop = async (key) => answer(await supabase.rpc("circles_pro_stop", { key }));
 
@@ -48,5 +50,12 @@ export async function sendPhoto(blob, who) {
   const path = `${who}/${crypto.randomUUID().replaceAll("-", "")}.jpg`, { error } = await supabase.storage.from("circles-pro").upload(path, blob, { contentType: "image/jpeg", cacheControl: "31536000" }); if (error) throw error;
   return `${URL_}/storage/v1/object/public/circles-pro/${path}`;
 }
+/** A CV or a certificate goes into a store that nobody but its owner can open (circles-papers, 7_live.sql); it is shown to them for a minute at a time, by an address that ends then. */
+export async function sendPaper(file, who) {
+  const kind = { "application/pdf": "pdf", "image/jpeg": "jpg", "image/png": "png" }[file.type], path = `${who}/${crypto.randomUUID().replaceAll("-", "")}.${kind}`, { error } = await supabase.storage.from("circles-papers").upload(path, file, { contentType: file.type }); if (error) throw error; return path;
+}
+/** One that the rules didn't take, or that nobody could be told of: it doesn't stay in the store. */
+export async function dropPaper(path) { await supabase.storage.from("circles-papers").remove([path]).catch(() => {}); }
+export async function openPaper(path) { const { data, error } = await supabase.storage.from("circles-papers").createSignedUrl(path, 60); if (error) throw error; return data.signedUrl; }
 /** A photograph that isn't theirs any more is taken away; if that fails, nothing of the page depends on it. */
 export async function dropPhoto(url) { const path = url?.split("/circles-pro/")[1]; if (path) await supabase.storage.from("circles-pro").remove([path]).catch(() => {}); }
